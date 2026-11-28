@@ -1023,4 +1023,32 @@ footer {
     font-size:9px;
     padding:7px 6px;
   }
+  .header-top {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  z-index: 2;
+}
+
+.logo:hover {
+  transform: translate(-50%, -50%);
+}
+
+.header-contact {
+  margin-right: 0;
+  z-index: 3;
+}
+
+.theme-toggle {
+  z-index: 3;
+}
 }
