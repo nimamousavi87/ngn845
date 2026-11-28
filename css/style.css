@@ -48,6 +48,7 @@ button {color:inherit;}
   margin:auto;
 }
 
+/* HEADER */
 header {
   position:sticky;
   top:0;
@@ -62,7 +63,7 @@ header {
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:15px;
+  gap:18px;
 }
 
 .logo {
@@ -71,29 +72,34 @@ header {
   color:var(--red);
   letter-spacing:1px;
   text-shadow:0 0 20px rgba(255,48,59,.25);
+  flex-shrink:0;
 }
 
 .header-actions {
   display:flex;
   align-items:center;
+  justify-content:flex-end;
   gap:12px;
+  min-width:0;
 }
 
 nav {
   display:flex;
   align-items:center;
-  gap:6px;
-  flex-wrap:wrap;
+  justify-content:center;
+  gap:7px;
+  flex-wrap:nowrap;
 }
 
 nav button {
   background:transparent;
   border:1px solid transparent;
   color:var(--muted);
-  padding:10px 13px;
+  padding:10px 12px;
   border-radius:10px;
   cursor:pointer;
   font-size:13px;
+  white-space:nowrap;
   transition:.25s;
 }
 
@@ -107,6 +113,7 @@ nav button.active {
 .theme-toggle {
   width:43px;
   height:43px;
+  flex-shrink:0;
   border-radius:13px;
   border:1px solid var(--border);
   background:var(--panel);
@@ -122,6 +129,7 @@ nav button.active {
   transform:rotate(12deg);
 }
 
+/* PAGES */
 .page {
   display:none;
   min-height:72vh;
@@ -266,14 +274,14 @@ nav button.active {
 
 /* PROJECT LOGO */
 .projects-card-image {
-  width:48px;
-  height:48px;
-  max-width:100%;
-  max-height:100%;
-  object-fit:contain;
+  width:100%;
+  height:100%;
+  max-width:none;
+  max-height:none;
+  object-fit:cover;
   display:block;
   flex-shrink:0;
-  margin:auto;
+  margin:0;
 }
 
 /* NGNVPN IMAGE */
@@ -763,18 +771,33 @@ footer {
   font-size:12px;
 }
 
-/* RESPONSIVE */
-@media(max-width:700px) {
+/* RESPONSIVE HEADER */
+@media(max-width:900px) {
   .header-inner {
     flex-direction:column;
-    padding:10px 0;
-    gap:9px;
+    padding:12px 0;
+    gap:10px;
   }
 
-  .header-actions {width:100%;justify-content:center;}
-  nav {justify-content:center;}
-  nav button {padding:8px 10px;font-size:11px;}
+  .header-actions {
+    width:100%;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
 
+  nav {
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+
+  nav button {
+    padding:9px 11px;
+    font-size:12px;
+  }
+}
+
+/* RESPONSIVE CONTENT */
+@media(max-width:700px) {
   .card-grid,.plans {grid-template-columns:1fr;}
   .os-grid {grid-template-columns:1fr;}
   .vpn-intro {flex-direction:column;text-align:center;}
@@ -785,4 +808,19 @@ footer {
 @media(max-width:420px) {
   .contact-buttons {grid-template-columns:1fr;}
   .big-card {padding:23px;}
+
+  nav {
+    width:100%;
+    gap:6px;
+  }
+
+  nav button {
+    padding:8px 9px;
+    font-size:11px;
+  }
+
+  .theme-toggle {
+    width:40px;
+    height:40px;
+  }
 }
