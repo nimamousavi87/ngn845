@@ -1036,4 +1036,62 @@ footer {
     font-size:9px;
     padding:7px 6px;
   }
+  
+/* HEADER AND NAVIGATION UPDATE */
+
+.header-top {
+  direction:ltr;
+  grid-template-columns:1fr auto 1fr;
+  grid-template-rows:1fr;
+  min-height:60px;
+}
+
+.header-top .logo {
+  grid-column:2;
+  grid-row:1;
+}
+
+.header-top .header-contact {
+  grid-column:3;
+  grid-row:1;
+  align-self:center;
+}
+
+.header-top .theme-toggle {
+  grid-column:1;
+  grid-row:1;
+  justify-self:start;
+  align-self:center;
+  margin-top:0;
+}
+
+/* KEEP ALL FIVE NAV BUTTONS IN ONE ROW */
+
+.main-nav {
+  direction:rtl;
+  display:flex;
+  flex-wrap:nowrap;
+  justify-content:center;
+  align-items:center;
+  gap:6px;
+}
+
+.main-nav button {
+  flex:1 1 0;
+  min-width:0;
+  padding:9px 5px;
+  font-size:12px;
+}
+
+@media(max-width:420px) {
+  .main-nav {
+    gap:3px;
+  }
+
+  .main-nav button {
+    padding:8px 2px;
+    font-size:10px;
+  }
+}
+  
 }
