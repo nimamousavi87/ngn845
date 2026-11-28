@@ -1,15 +1,21 @@
+
 // =========================
 // NGN845 APP
 // =========================
 
 // SIDEBAR: OPEN / CLOSE
 
+console.log('SIDEBAR JS LOADED');
+
 function toggleSidebar() {
     const sidebar = document.getElementById('sidebar');
     const overlay = document.getElementById('sidebarOverlay');
     const toggle = document.getElementById('menuToggle');
 
-    if (!sidebar || !overlay || !toggle) return;
+    if (!sidebar || !overlay || !toggle) {
+        console.error('Sidebar elements not found!');
+        return;
+    }
 
     const isOpen = sidebar.classList.toggle('open');
 
@@ -57,5 +63,4 @@ window.addEventListener('load', () => {
     }
 
     console.log('NGN845 | By Nima is ready!');
-
 });
