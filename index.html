@@ -27,26 +27,45 @@
     <header id="header">
         <div class="container header-inner">
 
-            <a href="#home" class="logo" onclick="showPage('home')">
-                NGN845
-            </a>
+            <div class="header-top">
 
-            <div class="header-actions">
+                <a href="#contact"
+                   class="header-contact"
+                   onclick="showPage('contact')">
+                    <span>ارتباط با من</span>
+                    <span class="contact-arrow">↖</span>
+                </a>
 
-                <nav>
-                    <button class="active" data-page="home" onclick="showPage('home')">خانه</button>
-                    <button data-page="projects" onclick="showPage('projects')">پروژه‌ها</button>
-                    <button data-page="services" onclick="showPage('services')">خدمات کامپیوتری</button>
-                    <button data-page="vpn" onclick="showPage('vpn')">خرید VPN</button>
-                    <button data-page="contact" onclick="showPage('contact')">ارتباط با من</button>
-                </nav>
+                <a href="#home"
+                   class="logo"
+                   onclick="showPage('home')">
+                    NGN845
+                </a>
 
-                <button id="themeToggle" class="theme-toggle"
-                    onclick="toggleTheme()" title="تغییر تم">
+                <button id="themeToggle"
+                        class="theme-toggle"
+                        onclick="toggleTheme()"
+                        title="تغییر تم"
+                        aria-label="تغییر تم">
                     ☀️
                 </button>
 
             </div>
+
+            <nav class="main-nav">
+                <button class="active" data-page="home"
+                        onclick="showPage('home')">خانه</button>
+
+                <button data-page="projects"
+                        onclick="showPage('projects')">پروژه‌ها</button>
+
+                <button data-page="services"
+                        onclick="showPage('services')">خدمات کامپیوتری</button>
+
+                <button data-page="vpn"
+                        onclick="showPage('vpn')">خرید VPN</button>
+            </nav>
+
         </div>
     </header>
 
