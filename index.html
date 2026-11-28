@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl" data-theme="dark">
 
@@ -27,7 +26,6 @@
     <header id="header">
         <div class="container header-inner">
 
-            <!-- TOP HEADER -->
             <div class="header-top">
 
                 <button id="themeToggle"
@@ -40,45 +38,82 @@
 
                 <a href="#home"
                    class="logo"
-                   onclick="showPage('home')">
+                   onclick="showPage('home'); closeSidebar()">
                     NGN845
                 </a>
 
+                <button class="menu-toggle"
+                        id="menuToggle"
+                        onclick="toggleSidebar()"
+                        aria-label="باز کردن منو"
+                        aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
             </div>
-
-            <!-- NAVIGATION -->
-            <nav class="main-nav">
-
-                <button class="active"
-                        data-page="home"
-                        onclick="showPage('home')">
-                    خانه
-                </button>
-
-                <button data-page="projects"
-                        onclick="showPage('projects')">
-                    پروژه‌ها
-                </button>
-
-                <button data-page="services"
-                        onclick="showPage('services')">
-                    خدمات کامپیوتری
-                </button>
-
-                <button data-page="vpn"
-                        onclick="showPage('vpn')">
-                    خرید VPN
-                </button>
-
-                <button data-page="contact"
-                        onclick="showPage('contact')">
-                    ارتباط با من
-                </button>
-
-            </nav>
 
         </div>
     </header>
+
+    <!-- SIDEBAR OVERLAY -->
+    <div class="sidebar-overlay"
+         id="sidebarOverlay"
+         onclick="closeSidebar()">
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-brand">
+            <span>NGN845</span>
+            <small>فراتر از دنیای تکنولوژی</small>
+        </div>
+
+        <div class="sidebar-divider"></div>
+
+        <nav class="main-nav">
+
+            <button class="active"
+                    data-page="home"
+                    onclick="showPage('home'); closeSidebar()">
+                <span class="nav-icon">⌂</span>
+                <span>خانه</span>
+            </button>
+
+            <button data-page="projects"
+                    onclick="showPage('projects'); closeSidebar()">
+                <span class="nav-icon">◈</span>
+                <span>پروژه‌ها</span>
+            </button>
+
+            <button data-page="services"
+                    onclick="showPage('services'); closeSidebar()">
+                <span class="nav-icon">⌘</span>
+                <span>خدمات کامپیوتری</span>
+            </button>
+
+            <button data-page="vpn"
+                    onclick="showPage('vpn'); closeSidebar()">
+                <span class="nav-icon">⬡</span>
+                <span>خرید VPN</span>
+            </button>
+
+            <button data-page="contact"
+                    onclick="showPage('contact'); closeSidebar()">
+                <span class="nav-icon">✉</span>
+                <span>ارتباط با من</span>
+            </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <span>NGN845</span>
+            <small>یاد بگیر • کشف کن • خلق کن</small>
+        </div>
+
+    </aside>
 
 
     <!-- MAIN -->
