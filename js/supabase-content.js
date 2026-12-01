@@ -30,17 +30,6 @@
         return "";
     }
 
-    function getStorageURL(path) {
-        if (!path || !window.ngn845Supabase) return "";
-
-        const result = window.ngn845Supabase
-            .storage
-            .from(BUCKET_NAME)
-            .getPublicUrl(path);
-
-        return safeURL(result.data?.publicUrl);
-    }
-
     function renderContentCard(item, media) {
         const title = escapeHTML(item.title);
         const description = escapeHTML(item.description || "");
@@ -77,20 +66,29 @@
         `;
     }
 
-    async function loadContent(section, containerId) {
+    async function loadContent(section, containerId, category = null) {
         const container = document.getElementById(containerId);
 
         if (!container) return;
 
-        const { data: items, error } = await window.ngn845Supabase
+        let query = window.ngn845Supabase
             .from("content_items")
             .select("*")
             .eq("section", section)
             .eq("status", "published")
             .order("sort_order", { ascending: true });
 
+        if (category) {
+            query = query.ilike("category", category);
+        }
+
+        const { data: items, error } = await query;
+
         if (error) {
-            console.error(`NGN845: خطا در دریافت ${section}:`, error);
+            console.error(
+                `NGN845: خطا در دریافت ${section} - ${category || ""}:`,
+                error
+            );
             return;
         }
 
@@ -101,14 +99,18 @@
 
         const itemIds = items.map(item => item.id);
 
-        const { data: mediaItems, error: mediaError } = await window.ngn845Supabase
-            .from("content_media")
-            .select("*")
-            .in("content_id", itemIds)
-            .order("sort_order", { ascending: true });
+        const { data: mediaItems, error: mediaError } =
+            await window.ngn845Supabase
+                .from("content_media")
+                .select("*")
+                .in("content_id", itemIds)
+                .order("sort_order", { ascending: true });
 
         if (mediaError) {
-            console.error("NGN845: خطا در دریافت فایل‌های محتوا:", mediaError);
+            console.error(
+                "NGN845: خطا در دریافت فایل‌های محتوا:",
+                mediaError
+            );
         }
 
         const media = mediaItems || [];
@@ -145,6 +147,7 @@
 
         container.innerHTML = banners.map(banner => {
             const title = escapeHTML(banner.title || "");
+
             const imageURL =
                 safeURL(banner.image_url) ||
                 getStorageURL(banner.image_path);
@@ -200,6 +203,17 @@
         }).join("");
     }
 
+    function getStorageURL(path) {
+        if (!path || !window.ngn845Supabase) return "";
+
+        const result = window.ngn845Supabase
+            .storage
+            .from(BUCKET_NAME)
+            .getPublicUrl(path);
+
+        return safeURL(result.data?.publicUrl);
+    }
+
     async function initializeNGN845() {
         if (
             !window.supabase ||
@@ -223,17 +237,51 @@
         );
 
         await Promise.all([
-            loadContent("project", "dynamicProjects"),
-            loadContent("software", "dynamicSoftware"),
+
+            // SOFTWARE SECTION
+            loadContent(
+                "software",
+                "dynamicSoftware"
+            ),
+
+            // ANDROID LAB
+            loadContent(
+                "laboratory",
+                "dynamicAndroid",
+                "Android"
+            ),
+
+            // WINDOWS LAB
+            loadContent(
+                "laboratory",
+                "dynamicWindows",
+                "Windows"
+            ),
+
+            // LINUX LAB
+            loadContent(
+                "laboratory",
+                "dynamicLinux",
+                "Linux"
+            ),
+
+            // HOME BANNERS
             loadHomeBanners()
+
         ]);
 
-        console.log("NGN845: اتصال محتوای سایت با Supabase انجام شد.");
+        console.log(
+            "NGN845: اتصال نرم‌افزارها، آزمایشگاه و بنرها موفق بود."
+        );
     }
 
     if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", initializeNGN845);
+        document.addEventListener(
+            "DOMContentLoaded",
+            initializeNGN845
+        );
     } else {
         initializeNGN845();
     }
+
 })();
