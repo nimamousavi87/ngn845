@@ -4,6 +4,10 @@
 
     const BUCKET_NAME = "ngn845-media";
 
+    // =========================
+    // HTML SECURITY
+    // =========================
+
     function escapeHTML(value) {
         return String(value ?? "").replace(/[&<>"']/g, char => ({
             "&": "&amp;",
@@ -20,7 +24,10 @@
         try {
             const url = new URL(value, window.location.href);
 
-            if (url.protocol === "https:" || url.protocol === "http:") {
+            if (
+                url.protocol === "https:" ||
+                url.protocol === "http:"
+            ) {
                 return url.href;
             }
         } catch (error) {
@@ -30,6 +37,107 @@
         return "";
     }
 
+    // =========================
+    // MAINTENANCE MODE
+    // =========================
+
+    function showMaintenance(settings) {
+        const screen = document.getElementById("maintenanceScreen");
+
+        if (!screen) {
+            console.error(
+                "NGN845: maintenanceScreen در HTML پیدا نشد."
+            );
+            return;
+        }
+
+        const title = document.getElementById("maintenanceTitle");
+        const message = document.getElementById("maintenanceMessage");
+
+        if (title) {
+            title.textContent =
+                settings.status_title || "NGN845";
+        }
+
+        if (message) {
+            message.textContent =
+                settings.status_message ||
+                "سایت در حال بروزرسانی است.";
+        }
+
+        // Hide all other direct children of body
+        Array.from(document.body.children).forEach(element => {
+            if (element !== screen) {
+                element.style.display = "none";
+            }
+        });
+
+        screen.style.display = "flex";
+
+        document.body.style.overflow = "hidden";
+
+        console.log("NGN845: حالت تعمیرات فعال شد.");
+    }
+
+    async function loadSiteStatus() {
+        try {
+            const { data, error } = await window.ngn845Supabase
+                .from("site_settings")
+                .select(`
+                    site_status,
+                    status_title,
+                    status_message,
+                    status_image
+                `)
+                .eq("id", 1)
+                .maybeSingle();
+
+            if (error) {
+                console.error(
+                    "NGN845: خطا در دریافت وضعیت سایت:",
+                    error
+                );
+
+                return false;
+            }
+
+            if (!data) {
+                console.warn(
+                    "NGN845: تنظیمات وضعیت سایت پیدا نشد."
+                );
+
+                return false;
+            }
+
+            console.log(
+                "NGN845: وضعیت سایت:",
+                data.site_status
+            );
+
+            if (
+                data.site_status === "maintenance" ||
+                data.site_status === "disabled"
+            ) {
+                showMaintenance(data);
+                return true;
+            }
+
+            return false;
+
+        } catch (error) {
+            console.error(
+                "NGN845: خطای غیرمنتظره در بررسی وضعیت سایت:",
+                error
+            );
+
+            return false;
+        }
+    }
+
+    // =========================
+    // CONTENT CARDS
+    // =========================
+
     function renderContentCard(item, media) {
         const title = escapeHTML(item.title);
         const description = escapeHTML(item.description || "");
@@ -37,13 +145,17 @@
         const content = escapeHTML(item.content || "");
 
         const image = media.find(file =>
-            file.media_type === "image" || file.media_type === "logo"
+            file.media_type === "image" ||
+            file.media_type === "logo"
         );
 
-        const imageURL = image ? safeURL(image.media_url) : "";
+        const imageURL = image
+            ? safeURL(image.media_url)
+            : "";
 
         return `
             <div class="big-card">
+
                 ${imageURL ? `
                     <div class="card-icon">
                         <img
@@ -55,18 +167,36 @@
                     </div>
                 ` : ""}
 
-                ${category ? `<span class="app-status">${category}</span>` : ""}
+                ${category
+                    ? `<span class="app-status">${category}</span>`
+                    : ""
+                }
 
                 <h3>${title}</h3>
 
-                ${description ? `<p>${description}</p>` : ""}
+                ${description
+                    ? `<p>${description}</p>`
+                    : ""
+                }
 
-                ${content ? `<p>${content}</p>` : ""}
+                ${content
+                    ? `<p>${content}</p>`
+                    : ""
+                }
+
             </div>
         `;
     }
 
-    async function loadContent(section, containerId, category = null) {
+    // =========================
+    // LOAD CONTENT
+    // =========================
+
+    async function loadContent(
+        section,
+        containerId,
+        category = null
+    ) {
         const container = document.getElementById(containerId);
 
         if (!container) return;
@@ -99,12 +229,14 @@
 
         const itemIds = items.map(item => item.id);
 
-        const { data: mediaItems, error: mediaError } =
-            await window.ngn845Supabase
-                .from("content_media")
-                .select("*")
-                .in("content_id", itemIds)
-                .order("sort_order", { ascending: true });
+        const {
+            data: mediaItems,
+            error: mediaError
+        } = await window.ngn845Supabase
+            .from("content_media")
+            .select("*")
+            .in("content_id", itemIds)
+            .order("sort_order", { ascending: true });
 
         if (mediaError) {
             console.error(
@@ -124,19 +256,29 @@
         }).join("");
     }
 
+    // =========================
+    // HOME BANNERS
+    // =========================
+
     async function loadHomeBanners() {
         const container = document.getElementById("homeBanners");
 
         if (!container) return;
 
-        const { data: banners, error } = await window.ngn845Supabase
+        const {
+            data: banners,
+            error
+        } = await window.ngn845Supabase
             .from("home_banners")
             .select("*")
             .eq("is_active", true)
             .order("sort_order", { ascending: true });
 
         if (error) {
-            console.error("NGN845: خطا در دریافت بنرها:", error);
+            console.error(
+                "NGN845: خطا در دریافت بنرها:",
+                error
+            );
             return;
         }
 
@@ -165,6 +307,7 @@
                     border:1px solid rgba(255,255,255,0.12);
                     background:#111;
                 ">
+
                     <img
                         src="${escapeHTML(imageURL)}"
                         alt="${title || "NGN845 Banner"}"
@@ -176,13 +319,17 @@
                             object-fit:cover;
                         "
                     >
+
                     ${title ? `
                         <div style="
                             padding:12px 16px;
                             color:#fff;
                             font-weight:600;
-                        ">${title}</div>
+                        ">
+                            ${title}
+                        </div>
                     ` : ""}
+
                 </div>
             `;
 
@@ -192,7 +339,10 @@
                         href="${escapeHTML(targetURL)}"
                         target="_blank"
                         rel="noopener noreferrer"
-                        style="display:block;text-decoration:none;"
+                        style="
+                            display:block;
+                            text-decoration:none;
+                        "
                     >
                         ${bannerHTML}
                     </a>
@@ -203,8 +353,14 @@
         }).join("");
     }
 
+    // =========================
+    // SUPABASE STORAGE
+    // =========================
+
     function getStorageURL(path) {
-        if (!path || !window.ngn845Supabase) return "";
+        if (!path || !window.ngn845Supabase) {
+            return "";
+        }
 
         const result = window.ngn845Supabase
             .storage
@@ -215,118 +371,47 @@
     }
 
     // =========================
-    // SITE STATUS
-    // =========================
-
-    function showMaintenance(settings) {
-        const screen = document.getElementById("maintenanceScreen");
-
-        if (!screen) {
-            console.error(
-                "NGN845: عنصر maintenanceScreen در HTML پیدا نشد."
-            );
-            return false;
-        }
-
-        const title = document.getElementById("maintenanceTitle");
-        const message = document.getElementById("maintenanceMessage");
-
-        if (title) {
-            title.textContent =
-                settings.status_title || "NGN845";
-        }
-
-        if (message) {
-            message.textContent =
-                settings.status_message ||
-                "سایت در حال بروزرسانی است. به‌زودی برمی‌گردیم.";
-        }
-
-        // مخفی کردن تمام بخش‌های سایت به جز صفحه تعمیرات
-        Array.from(document.body.children).forEach(element => {
-            if (element !== screen) {
-                element.style.display = "none";
-            }
-        });
-
-        screen.style.display = "flex";
-        document.body.style.overflow = "hidden";
-
-        console.log("NGN845: حالت تعمیرات فعال شد.");
-
-        return true;
-    }
-
-    async function loadSiteStatus() {
-        const { data, error } = await window.ngn845Supabase
-            .from("site_settings")
-            .select("site_status, status_title, status_message, status_image")
-            .eq("id", 1)
-            .maybeSingle();
-
-        if (error) {
-            console.error(
-                "NGN845: خطا در دریافت وضعیت سایت:",
-                error
-            );
-
-            // در صورت خطای ارتباط، سایت عادی نمایش داده می‌شود.
-            return false;
-        }
-
-        if (!data) {
-            console.log(
-                "NGN845: تنظیمات وضعیت سایت ثبت نشده است."
-            );
-            return false;
-        }
-
-        const status = data.site_status || "normal";
-
-        if (status === "maintenance" || status === "disabled") {
-            return showMaintenance(data);
-        }
-
-        console.log("NGN845: وضعیت سایت عادی است.");
-
-        return false;
-    }
-
-    // =========================
-    // INITIALIZATION
+    // INITIALIZE WEBSITE
     // =========================
 
     async function initializeNGN845() {
+
+        // Check Supabase library
         if (
             !window.supabase ||
             typeof window.supabase.createClient !== "function"
         ) {
-            console.error("NGN845: کتابخانه Supabase بارگذاری نشده است.");
+            console.error(
+                "NGN845: کتابخانه Supabase بارگذاری نشده است."
+            );
             return;
         }
 
+        // Check Supabase configuration
         if (
             !window.SUPABASE_URL ||
             !window.SUPABASE_PUBLISHABLE_KEY
         ) {
-            console.error("NGN845: تنظیمات Supabase پیدا نشد.");
+            console.error(
+                "NGN845: تنظیمات Supabase پیدا نشد."
+            );
             return;
         }
 
+        // Create Supabase client
         window.ngn845Supabase = window.supabase.createClient(
             window.SUPABASE_URL,
             window.SUPABASE_PUBLISHABLE_KEY
         );
 
-        // ابتدا وضعیت سایت بررسی می‌شود.
+        // Check website status BEFORE loading content
         const maintenanceActive = await loadSiteStatus();
 
-        // اگر سایت در حالت تعمیرات باشد،
-        // محتوای عادی و بنرها بارگذاری نمی‌شوند.
         if (maintenanceActive) {
             return;
         }
 
+        // Load website content
         await Promise.all([
 
             // SOFTWARE SECTION
@@ -362,9 +447,13 @@
         ]);
 
         console.log(
-            "NGN845: اتصال محتوا، بنرها و وضعیت سایت موفق بود."
+            "NGN845: اتصال نرم‌افزارها، آزمایشگاه و بنرها موفق بود."
         );
     }
+
+    // =========================
+    // START
+    // =========================
 
     if (document.readyState === "loading") {
         document.addEventListener(
