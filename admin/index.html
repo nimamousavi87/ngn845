@@ -2,216 +2,894 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#080808">
-    <meta name="robots" content="noindex, nofollow">
-    <title>NGN845 | پنل مدیریت</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <title>NGN845 | Admin Panel</title>
 
-    <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <style>
-        #authLoading {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #ff2525;
-            font-family: sans-serif;
-        }
-
-        #adminContent {
-            display: none;
-        }
-
-        .logout-btn {
-            background: #e91e2b;
-            color: white;
-            border: none;
-            padding: 11px 18px;
-            border-radius: 9px;
-            font-family: inherit;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .logout-btn:hover {
-            background: #ff3030;
-        }
-
-        #authError {
-            display: none;
-            color: #ff7777;
-            text-align: center;
-            padding: 20px;
-        }
-    </style>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #080808;
+      color: #eee;
+      font-family: Vazirmatn, sans-serif;
+    }
+    button, input, textarea, select { font: inherit; }
+    button { cursor: pointer; }
+    .admin-layout { display: flex; min-height: 100vh; }
+    .sidebar {
+      width: 245px;
+      flex-shrink: 0;
+      background: #101010;
+      border-left: 1px solid #292929;
+      padding: 24px 15px;
+    }
+    .brand {
+      color: #ff3030;
+      font-size: 24px;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 28px;
+      letter-spacing: 1px;
+    }
+    .nav-btn {
+      width: 100%;
+      display: block;
+      text-align: right;
+      padding: 12px 14px;
+      margin: 5px 0;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      color: #bbb;
+      background: transparent;
+      transition: .2s;
+    }
+    .nav-btn:hover, .nav-btn.active {
+      color: #fff;
+      background: #251010;
+      border-color: #702020;
+    }
+    .main-content { flex: 1; min-width: 0; padding: 25px; }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 25px;
+    }
+    h1 { font-size: 23px; margin: 0; }
+    h2 { font-size: 19px; margin-top: 0; }
+    .muted { color: #999; font-size: 13px; }
+    .panel {
+      background: #111;
+      border: 1px solid #292929;
+      border-radius: 13px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+    .stat {
+      background: #151515;
+      border: 1px solid #292929;
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .stat strong {
+      display: block;
+      color: #ff4545;
+      font-size: 28px;
+      margin-top: 8px;
+    }
+    .field { margin-bottom: 14px; }
+    label {
+      display: block;
+      margin-bottom: 7px;
+      color: #ccc;
+      font-size: 13px;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 11px 12px;
+      background: #090909;
+      color: #fff;
+      border: 1px solid #333;
+      border-radius: 8px;
+      outline: none;
+    }
+    input:focus, textarea:focus, select:focus { border-color: #e33; }
+    textarea { min-height: 105px; resize: vertical; }
+    .btn {
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 17px;
+      color: white;
+      background: #c52222;
+      margin: 3px;
+    }
+    .btn:hover { background: #ed3030; }
+    .btn.secondary { background: #292929; }
+    .btn.danger { background: #762020; }
+    .btn.small { padding: 6px 10px; font-size: 12px; }
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 15px;
+    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 600px; }
+    th, td {
+      padding: 12px 10px;
+      text-align: right;
+      border-bottom: 1px solid #292929;
+      font-size: 13px;
+    }
+    th { color: #ff7777; }
+    .status {
+      display: inline-block;
+      border-radius: 20px;
+      padding: 4px 9px;
+      font-size: 11px;
+      background: #292929;
+    }
+    .status.published, .status.active { background: #123b24; color: #8bffad; }
+    .status.draft, .status.inactive { background: #402020; color: #ffaaaa; }
+    .hidden { display: none !important; }
+    .message {
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      background: #202020;
+      color: #ddd;
+      font-size: 13px;
+    }
+    .message.error { background: #421919; color: #ffb4b4; }
+    .message.success { background: #123b24; color: #a7ffc0; }
+    .actions { white-space: nowrap; }
+    .mobile-menu { display: none; }
+    .file-note { font-size: 12px; color: #999; margin-top: 6px; }
+    @media(max-width: 760px) {
+      .admin-layout { display: block; }
+      .sidebar { width: 100%; padding: 12px; }
+      .brand { margin-bottom: 12px; }
+      .nav-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; }
+      .nav-btn { margin: 0; font-size: 12px; padding: 10px; }
+      .main-content { padding: 15px; }
+      h1 { font-size: 19px; }
+    }
+  </style>
 </head>
 
 <body>
+<div id="loading" class="panel">در حال بررسی حساب مدیر...</div>
 
-    <div id="authLoading">در حال بررسی دسترسی مدیر...</div>
-    <div id="authError"></div>
+<div id="adminApp" class="admin-layout hidden">
+  <aside class="sidebar">
+    <div class="brand">NGN845 ADMIN</div>
+    <div class="nav-list">
+      <button class="nav-btn active" data-page="dashboard">داشبورد</button>
+      <button class="nav-btn" data-page="project">پروژه‌ها</button>
+      <button class="nav-btn" data-page="tutorial">آموزش‌ها</button>
+      <button class="nav-btn" data-page="software">نرم‌افزارها</button>
+      <button class="nav-btn" data-page="laboratory">آزمایشگاه</button>
+      <button class="nav-btn" data-page="vpn">پلن‌های VPN</button>
+      <button class="nav-btn" data-page="banners">بنرهای صفحه اصلی</button>
+      <button class="nav-btn" data-page="settings">وضعیت سایت</button>
+    </div>
+  </aside>
 
-    <div id="adminContent">
-
-        <div class="admin-layout">
-
-            <aside class="sidebar">
-                <div class="logo">NGN845</div>
-
-                <nav>
-                    <a href="index.html" class="active">🏠 داشبورد</a>
-                    <a href="banners.html">🖼️ بنرهای صفحه اصلی</a>
-                    <a href="projects.html">📁 مدیریت پروژه‌ها</a>
-                    <a href="tutorials.html">🎓 مدیریت آموزش‌ها</a>
-                    <a href="software.html">💻 نرم‌افزارها</a>
-                    <a href="laboratory.html">🧪 آزمایشگاه</a>
-                    <a href="vpn.html">🛡️ مدیریت VPN</a>
-                    <a href="settings.html">⚙️ تنظیمات سایت</a>
-                </nav>
-            </aside>
-
-            <main class="main-content">
-
-                <header class="topbar">
-                    <div>
-                        <h1>داشبورد مدیریت</h1>
-                        <p style="color:#999;margin-top:7px">
-                            به پنل مدیریت NGN845 خوش آمدید
-                        </p>
-                    </div>
-
-                    <button class="logout-btn" id="logoutButton">
-                        خروج از حساب
-                    </button>
-                </header>
-
-                <section class="dashboard-grid">
-
-                    <div class="dashboard-card">
-                        <h3>بنرهای صفحه اصلی</h3>
-                        <strong>—</strong>
-                    </div>
-
-                    <div class="dashboard-card">
-                        <h3>پروژه‌ها</h3>
-                        <strong>—</strong>
-                    </div>
-
-                    <div class="dashboard-card">
-                        <h3>آموزش‌ها</h3>
-                        <strong>—</strong>
-                    </div>
-
-                    <div class="dashboard-card">
-                        <h3>نرم‌افزارها</h3>
-                        <strong>—</strong>
-                    </div>
-
-                    <div class="dashboard-card">
-                        <h3>آزمایشگاه</h3>
-                        <strong>—</strong>
-                    </div>
-
-                    <div class="dashboard-card">
-                        <h3>سرویس‌های VPN</h3>
-                        <strong>—</strong>
-                    </div>
-
-                </section>
-
-                <section class="dashboard-card" style="margin-top:25px">
-                    <h3>وضعیت وب‌سایت</h3>
-                    <p style="margin-top:12px">
-                        وضعیت سایت هنوز به سیستم مدیریت متصل نشده است.
-                    </p>
-                </section>
-
-            </main>
-        </div>
-
+  <main class="main-content">
+    <div class="topbar">
+      <div>
+        <h1 id="pageTitle">داشبورد مدیریت</h1>
+        <div class="muted">مدیریت محتوای وب‌سایت NGN845</div>
+      </div>
+      <button class="btn danger" id="logoutBtn">خروج از حساب</button>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="config.js"></script>
+    <div id="notice" class="message hidden"></div>
 
-    <script>
-        const supabaseClient = window.supabase.createClient(
-            window.SUPABASE_URL,
-            window.SUPABASE_PUBLISHABLE_KEY
-        );
+    <section id="dashboardPage">
+      <div class="grid">
+        <div class="stat">پروژه‌ها<strong id="countProject">-</strong></div>
+        <div class="stat">آموزش‌ها<strong id="countTutorial">-</strong></div>
+        <div class="stat">نرم‌افزارها<strong id="countSoftware">-</strong></div>
+        <div class="stat">آزمایشگاه<strong id="countLaboratory">-</strong></div>
+        <div class="stat">پلن‌های VPN<strong id="countVpn">-</strong></div>
+      </div>
+      <div class="panel" style="margin-top:18px">
+        <h2>به پنل مدیریت NGN845 خوش آمدی</h2>
+        <p class="muted">از منوی کناری، بخش موردنظر را انتخاب کن و محتوای سایت را مدیریت کن.</p>
+      </div>
+    </section>
 
-        const loading = document.getElementById('authLoading');
-        const content = document.getElementById('adminContent');
-        const authError = document.getElementById('authError');
+    <section id="contentPage" class="hidden">
+      <div class="panel">
+        <div class="toolbar">
+          <h2 id="contentHeading">مدیریت محتوا</h2>
+          <button class="btn" id="newContentBtn">+ افزودن مورد جدید</button>
+        </div>
 
-        function showError(message) {
-            loading.style.display = 'none';
-            authError.textContent = message;
-            authError.style.display = 'block';
-        }
+        <div id="contentForm" class="hidden">
+          <hr style="border-color:#292929">
+          <h2 id="formHeading">افزودن محتوا</h2>
+          <input type="hidden" id="contentId">
 
-        async function checkAdminAccess() {
-            try {
-                const { data: sessionData, error: sessionError } =
-                    await supabaseClient.auth.getSession();
+          <div class="grid">
+            <div class="field">
+              <label for="contentTitle">عنوان</label>
+              <input id="contentTitle" placeholder="عنوان محتوا">
+            </div>
+            <div class="field">
+              <label for="contentSlug">نامک (Slug)</label>
+              <input id="contentSlug" placeholder="example-title">
+            </div>
+            <div class="field">
+              <label for="contentCategory">دسته‌بندی</label>
+              <select id="contentCategory">
+                <option value="">بدون دسته‌بندی</option>
+                <option value="android">Android</option>
+                <option value="windows">Windows</option>
+                <option value="linux">Linux</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="contentStatus">وضعیت انتشار</label>
+              <select id="contentStatus">
+                <option value="draft">پیش‌نویس</option>
+                <option value="published">منتشر شده</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="contentOrder">ترتیب نمایش</label>
+              <input id="contentOrder" type="number" value="0">
+            </div>
+          </div>
 
-                if (sessionError) throw sessionError;
+          <div class="field">
+            <label for="contentDescription">توضیحات کوتاه</label>
+            <textarea id="contentDescription" placeholder="توضیحات محتوا..."></textarea>
+          </div>
+          <div class="field">
+            <label for="contentBody">متن کامل / محتوای اصلی</label>
+            <textarea id="contentBody" placeholder="متن کامل یا اطلاعات اصلی..."></textarea>
+          </div>
+          <div class="field">
+            <label for="contentMetadata">اطلاعات تکمیلی (JSON اختیاری)</label>
+            <textarea id="contentMetadata" placeholder='{"price":"250000","download_url":"https://example.com"}'></textarea>
+          </div>
 
-                const session = sessionData.session;
+          <div class="field">
+            <label for="contentFile">افزودن رسانه</label>
+            <input id="contentFile" type="file" accept="image/*,video/mp4,video/webm,application/pdf,application/zip">
+            <div class="file-note">برای افزودن رسانه، ابتدا محتوا را ذخیره کن؛ سپس فایل را بارگذاری کن.</div>
+          </div>
 
-                if (!session) {
-                    window.location.replace('login.html');
-                    return;
-                }
+          <button class="btn" id="saveContentBtn">ذخیره محتوا</button>
+          <button class="btn secondary" id="cancelContentBtn">انصراف</button>
+        </div>
+      </div>
 
-                const { data: admin, error: adminError } =
-                    await supabaseClient
-                        .from('admin_users')
-                        .select('user_id')
-                        .eq('user_id', session.user.id)
-                        .maybeSingle();
+      <div class="panel">
+        <h2>فهرست محتوا</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>عنوان</th>
+                <th>دسته‌بندی</th>
+                <th>وضعیت</th>
+                <th>عملیات</th>
+              </tr>
+            </thead>
+            <tbody id="contentRows">
+              <tr><td colspan="4">در حال بارگذاری...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
 
-                if (adminError) throw adminError;
+    <section id="bannersPage" class="hidden">
+      <div class="panel">
+        <div class="toolbar">
+          <h2>مدیریت بنرهای صفحه اصلی</h2>
+          <button class="btn" id="newBannerBtn">+ افزودن بنر</button>
+        </div>
 
-                if (!admin) {
-                    await supabaseClient.auth.signOut();
-                    window.location.replace('login.html');
-                    return;
-                }
+        <div id="bannerForm" class="hidden">
+          <input type="hidden" id="bannerId">
+          <div class="field">
+            <label for="bannerTitle">عنوان بنر</label>
+            <input id="bannerTitle">
+          </div>
+          <div class="field">
+            <label for="bannerImage">تصویر بنر</label>
+            <input id="bannerImage" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+          </div>
+          <div class="field">
+            <label for="bannerTarget">لینک مقصد (اختیاری)</label>
+            <input id="bannerTarget" placeholder="https://example.com">
+          </div>
+          <div class="field">
+            <label for="bannerOrder">ترتیب نمایش</label>
+            <input id="bannerOrder" type="number" value="0">
+          </div>
+          <div class="field">
+            <label><input id="bannerActive" type="checkbox" style="width:auto"> بنر فعال باشد</label>
+          </div>
+          <button class="btn" id="saveBannerBtn">ذخیره بنر</button>
+          <button class="btn secondary" id="cancelBannerBtn">انصراف</button>
+          <p class="file-note">برای بنر جدید، انتخاب تصویر الزامی است.</p>
+        </div>
+      </div>
 
-                loading.style.display = 'none';
-                content.style.display = 'block';
+      <div class="panel">
+        <h2>فهرست بنرها</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>عنوان</th><th>وضعیت</th><th>عملیات</th></tr></thead>
+            <tbody id="bannerRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
 
-            } catch (error) {
-                console.error('Admin authentication error:', error);
-                showError(
-                    'بررسی دسترسی انجام نشد. اتصال Supabase و تنظیمات امنیتی را بررسی کنید.'
-                );
-            }
-        }
+    <section id="settingsPage" class="hidden">
+      <div class="panel">
+        <h2>تنظیمات وضعیت سایت</h2>
+        <div class="field">
+          <label for="siteStatus">وضعیت سایت</label>
+          <select id="siteStatus">
+            <option value="normal">عادی</option>
+            <option value="maintenance">در حال بروزرسانی</option>
+            <option value="disabled">غیرفعال</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="statusTitle">عنوان پیام</label>
+          <input id="statusTitle" placeholder="مثلاً سایت در حال بروزرسانی است">
+        </div>
+        <div class="field">
+          <label for="statusMessage">متن پیام</label>
+          <textarea id="statusMessage"></textarea>
+        </div>
+        <div class="field">
+          <label for="statusImage">آدرس تصویر (اختیاری)</label>
+          <input id="statusImage" placeholder="https://...">
+        </div>
+        <button class="btn" id="saveSettingsBtn">ذخیره تنظیمات</button>
+        <p class="file-note">این تنظیمات در دیتابیس ذخیره می‌شوند. اتصال آن‌ها به صفحه عمومی سایت در مرحله بعد انجام می‌شود.</p>
+      </div>
+    </section>
+  </main>
+</div>
 
-        document.getElementById('logoutButton')
-            .addEventListener('click', async function() {
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
 
-                this.disabled = true;
-                this.textContent = 'در حال خروج...';
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const BUCKET = 'ngn845-media';
+  const SECTIONS = {
+    project: 'پروژه‌ها',
+    tutorial: 'آموزش‌ها',
+    software: 'نرم‌افزارها',
+    laboratory: 'آزمایشگاه',
+    vpn: 'پلن‌های VPN'
+  };
 
-                const { error } = await supabaseClient.auth.signOut();
+  let supabase;
+  let currentSection = 'project';
+  let currentBanners = [];
+  let currentContent = [];
 
-                if (error) {
-                    this.disabled = false;
-                    this.textContent = 'خروج از حساب';
-                    alert('خروج انجام نشد. دوباره تلاش کنید.');
-                    return;
-                }
+  function notice(message, type = '') {
+    const el = $('notice');
+    el.textContent = message;
+    el.className = 'message' + (type ? ' ' + type : '');
+    el.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 
-                window.location.replace('login.html');
-            });
+  function hideNotice() {
+    $('notice').classList.add('hidden');
+  }
 
-        checkAdminAccess();
-    </script>
+  function escapeHTML(value) {
+    return String(value ?? '').replace(/[&<>"']/g, char => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;',
+      '"': '&quot;', "'": '&#039;'
+    })[char]);
+  }
 
+  async function checkAdmin() {
+    if (!window.SUPABASE_URL || !window.SUPABASE_PUBLISHABLE_KEY) {
+      throw new Error('اطلاعات اتصال Supabase در config.js پیدا نشد.');
+    }
+
+    supabase = window.supabase.createClient(
+      window.SUPABASE_URL,
+      window.SUPABASE_PUBLISHABLE_KEY
+    );
+
+    const { data: sessionData, error: sessionError } =
+      await supabase.auth.getSession();
+
+    if (sessionError) throw sessionError;
+
+    const user = sessionData.session?.user;
+    if (!user) {
+      location.replace('login.html');
+      return false;
+    }
+
+    const { data: admin, error } = await supabase
+      .from('admin_users')
+      .select('user_id')
+      .eq('user_id', user.id)
+      .maybeSingle();
+
+    if (error || !admin) {
+      await supabase.auth.signOut();
+      location.replace('login.html');
+      return false;
+    }
+
+    return true;
+  }
+
+  function showPage(page) {
+    hideNotice();
+    ['dashboardPage', 'contentPage', 'bannersPage', 'settingsPage']
+      .forEach(id => $(id).classList.add('hidden'));
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.page === page);
+    });
+
+    if (page === 'dashboard') {
+      $('dashboardPage').classList.remove('hidden');
+      $('pageTitle').textContent = 'داشبورد مدیریت';
+      loadDashboard();
+    } else if (SECTIONS[page]) {
+      currentSection = page;
+      $('contentPage').classList.remove('hidden');
+      $('pageTitle').textContent = SECTIONS[page];
+      $('contentHeading').textContent = 'مدیریت ' + SECTIONS[page];
+      closeContentForm();
+      loadContent();
+    } else if (page === 'banners') {
+      $('bannersPage').classList.remove('hidden');
+      $('pageTitle').textContent = 'بنرهای صفحه اصلی';
+      closeBannerForm();
+      loadBanners();
+    } else if (page === 'settings') {
+      $('settingsPage').classList.remove('hidden');
+      $('pageTitle').textContent = 'وضعیت سایت';
+      loadSettings();
+    }
+  }
+
+  async function loadDashboard() {
+    for (const section of Object.keys(SECTIONS)) {
+      const { count, error } = await supabase
+        .from('content_items')
+        .select('*', { count: 'exact', head: true })
+        .eq('section', section);
+
+      $( 'count' + section.charAt(0).toUpperCase() + section.slice(1) )
+        .textContent = error ? '!' : (count ?? 0);
+    }
+  }
+
+  async function loadContent() {
+    $('contentRows').innerHTML = '<tr><td colspan="4">در حال بارگذاری...</td></tr>';
+
+    const { data, error } = await supabase
+      .from('content_items')
+      .select('*')
+      .eq('section', currentSection)
+      .order('sort_order', { ascending: true });
+
+    if (error) {
+      notice('خطا در دریافت محتوا: ' + error.message, 'error');
+      return;
+    }
+
+    currentContent = data || [];
+
+    if (!currentContent.length) {
+      $('contentRows').innerHTML =
+        '<tr><td colspan="4">هنوز محتوایی ثبت نشده است.</td></tr>';
+      return;
+    }
+
+    $('contentRows').innerHTML = currentContent.map(item => `
+      <tr>
+        <td>${escapeHTML(item.title)}</td>
+        <td>${escapeHTML(item.category || '-')}</td>
+        <td><span class="status ${escapeHTML(item.status)}">${item.status === 'published' ? 'منتشر شده' : 'پیش‌نویس'}</span></td>
+        <td class="actions">
+          <button class="btn small" data-edit="${item.id}">ویرایش</button>
+          <button class="btn small danger" data-delete="${item.id}">حذف</button>
+        </td>
+      </tr>
+    `).join('');
+
+    $('contentRows').querySelectorAll('[data-edit]').forEach(btn => {
+      btn.addEventListener('click', () => editContent(btn.dataset.edit));
+    });
+    $('contentRows').querySelectorAll('[data-delete]').forEach(btn => {
+      btn.addEventListener('click', () => deleteContent(btn.dataset.delete));
+    });
+  }
+
+  function openContentForm() {
+    $('contentForm').classList.remove('hidden');
+    $('formHeading').textContent = 'افزودن محتوا';
+    $('contentId').value = '';
+    $('contentTitle').value = '';
+    $('contentSlug').value = '';
+    $('contentCategory').value = '';
+    $('contentStatus').value = 'draft';
+    $('contentOrder').value = 0;
+    $('contentDescription').value = '';
+    $('contentBody').value = '';
+    $('contentMetadata').value = '';
+    $('contentFile').value = '';
+    $('contentFile').disabled = false;
+    $('saveContentBtn').textContent = 'ذخیره محتوا';
+  }
+
+  function closeContentForm() {
+    $('contentForm').classList.add('hidden');
+  }
+
+  function editContent(id) {
+    const item = currentContent.find(x => x.id === id);
+    if (!item) return;
+
+    $('contentForm').classList.remove('hidden');
+    $('formHeading').textContent = 'ویرایش محتوا';
+    $('contentId').value = item.id;
+    $('contentTitle').value = item.title || '';
+    $('contentSlug').value = item.slug || '';
+    $('contentCategory').value = item.category || '';
+    $('contentStatus').value = item.status || 'draft';
+    $('contentOrder').value = item.sort_order || 0;
+    $('contentDescription').value = item.description || '';
+    $('contentBody').value = item.content || '';
+    $('contentMetadata').value = JSON.stringify(item.metadata || {}, null, 2);
+    $('contentFile').value = '';
+    $('contentFile').disabled = false;
+    $('saveContentBtn').textContent = 'ذخیره تغییرات';
+    $('contentForm').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  async function saveContent() {
+    const id = $('contentId').value;
+    const title = $('contentTitle').value.trim();
+    if (!title) return notice('عنوان محتوا را وارد کن.', 'error');
+
+    let metadata = {};
+    try {
+      metadata = $('contentMetadata').value.trim()
+        ? JSON.parse($('contentMetadata').value)
+        : {};
+      if (!metadata || Array.isArray(metadata) || typeof metadata !== 'object') {
+        throw new Error('JSON باید یک شیء باشد.');
+      }
+    } catch (error) {
+      return notice('ساختار اطلاعات تکمیلی JSON معتبر نیست.', 'error');
+    }
+
+    const payload = {
+      section: currentSection,
+      title,
+      slug: $('contentSlug').value.trim() || null,
+      category: $('contentCategory').value || null,
+      status: $('contentStatus').value,
+      sort_order: Number($('contentOrder').value) || 0,
+      description: $('contentDescription').value.trim() || null,
+      content: $('contentBody').value.trim() || null,
+      metadata,
+      updated_at: new Date().toISOString()
+    };
+
+    $('saveContentBtn').disabled = true;
+
+    try {
+      let saved;
+
+      if (id) {
+        const result = await supabase
+          .from('content_items')
+          .update(payload)
+          .eq('id', id)
+          .select()
+          .single();
+        if (result.error) throw result.error;
+        saved = result.data;
+      } else {
+        const result = await supabase
+          .from('content_items')
+          .insert(payload)
+          .select()
+          .single();
+        if (result.error) throw result.error;
+        saved = result.data;
+      }
+
+      const file = $('contentFile').files[0];
+      if (file) await uploadContentMedia(saved.id, file);
+
+      closeContentForm();
+      notice('محتوا با موفقیت ذخیره شد.', 'success');
+      await loadContent();
+      await loadDashboard();
+    } catch (error) {
+      notice('خطا در ذخیره محتوا: ' + error.message, 'error');
+    } finally {
+      $('saveContentBtn').disabled = false;
+    }
+  }
+
+  async function uploadContentMedia(contentId, file) {
+    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+    const path = 'content/' + contentId + '/' + Date.now() + '-' + safeName;
+
+    const { error: uploadError } = await supabase.storage
+      .from(BUCKET)
+      .upload(path, file, { upsert: false });
+
+    if (uploadError) throw uploadError;
+
+    const { data } = supabase.storage.from(BUCKET).getPublicUrl(path);
+
+    let mediaType = 'file';
+    if (file.type.startsWith('image/')) mediaType = 'image';
+    else if (file.type.startsWith('video/')) mediaType = 'video';
+
+    const { error } = await supabase.from('content_media').insert({
+      content_id: contentId,
+      media_type: mediaType,
+      file_name: file.name,
+      storage_path: path,
+      media_url: data.publicUrl,
+      sort_order: 0
+    });
+
+    if (error) throw error;
+  }
+
+  async function deleteContent(id) {
+    if (!confirm('این محتوا حذف شود؟ این عملیات قابل بازگشت نیست.')) return;
+
+    const { error } = await supabase
+      .from('content_items')
+      .delete()
+      .eq('id', id);
+
+    if (error) return notice('خطا در حذف: ' + error.message, 'error');
+
+    notice('محتوا حذف شد.', 'success');
+    await loadContent();
+    await loadDashboard();
+  }
+
+  async function loadBanners() {
+    $('bannerRows').innerHTML = '<tr><td colspan="3">در حال بارگذاری...</td></tr>';
+
+    const { data, error } = await supabase
+      .from('home_banners')
+      .select('*')
+      .order('sort_order', { ascending: true });
+
+    if (error) {
+      notice('خطا در دریافت بنرها: ' + error.message, 'error');
+      return;
+    }
+
+    currentBanners = data || [];
+    if (!currentBanners.length) {
+      $('bannerRows').innerHTML = '<tr><td colspan="3">هنوز بنری ثبت نشده است.</td></tr>';
+      return;
+    }
+
+    $('bannerRows').innerHTML = currentBanners.map(banner => `
+      <tr>
+        <td>${escapeHTML(banner.title || 'بدون عنوان')}</td>
+        <td><span class="status ${banner.is_active ? 'active' : 'inactive'}">${banner.is_active ? 'فعال' : 'غیرفعال'}</span></td>
+        <td class="actions">
+          <button class="btn small" data-banner-edit="${banner.id}">ویرایش</button>
+          <button class="btn small danger" data-banner-delete="${banner.id}">حذف</button>
+        </td>
+      </tr>
+    `).join('');
+
+    $('bannerRows').querySelectorAll('[data-banner-edit]').forEach(btn => {
+      btn.addEventListener('click', () => editBanner(btn.dataset.bannerEdit));
+    });
+    $('bannerRows').querySelectorAll('[data-banner-delete]').forEach(btn => {
+      btn.addEventListener('click', () => deleteBanner(btn.dataset.bannerDelete));
+    });
+  }
+
+  function openBannerForm() {
+    $('bannerForm').classList.remove('hidden');
+    $('bannerId').value = '';
+    $('bannerTitle').value = '';
+    $('bannerImage').value = '';
+    $('bannerTarget').value = '';
+    $('bannerOrder').value = 0;
+    $('bannerActive').checked = false;
+  }
+
+  function closeBannerForm() {
+    $('bannerForm').classList.add('hidden');
+  }
+
+  function editBanner(id) {
+    const banner = currentBanners.find(x => x.id === id);
+    if (!banner) return;
+
+    $('bannerForm').classList.remove('hidden');
+    $('bannerId').value = banner.id;
+    $('bannerTitle').value = banner.title || '';
+    $('bannerImage').value = '';
+    $('bannerTarget').value = banner.target_url || '';
+    $('bannerOrder').value = banner.sort_order || 0;
+    $('bannerActive').checked = !!banner.is_active;
+    $('bannerForm').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  async function saveBanner() {
+    const id = $('bannerId').value;
+    const title = $('bannerTitle').value.trim();
+    const file = $('bannerImage').files[0];
+
+    if (!title) return notice('عنوان بنر را وارد کن.', 'error');
+    if (!id && !file) return notice('برای بنر جدید باید تصویر انتخاب کنی.', 'error');
+
+    $('saveBannerBtn').disabled = true;
+
+    try {
+      let imagePath = null;
+      let imageUrl = null;
+
+      if (file) {
+        const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+        imagePath = 'banners/' + Date.now() + '-' + safeName;
+
+        const { error: uploadError } = await supabase.storage
+          .from(BUCKET)
+          .upload(imagePath, file);
+
+        if (uploadError) throw uploadError;
+
+        imageUrl = supabase.storage.from(BUCKET).getPublicUrl(imagePath).data.publicUrl;
+      }
+
+      const payload = {
+        title,
+        target_url: $('bannerTarget').value.trim() || null,
+        sort_order: Number($('bannerOrder').value) || 0,
+        is_active: $('bannerActive').checked,
+        updated_at: new Date().toISOString()
+      };
+
+      if (imagePath) {
+        payload.image_path = imagePath;
+        payload.image_url = imageUrl;
+      }
+
+      let result;
+      if (id) {
+        result = await supabase.from('home_banners').update(payload).eq('id', id);
+      } else {
+        result = await supabase.from('home_banners').insert(payload);
+      }
+
+      if (result.error) throw result.error;
+
+      closeBannerForm();
+      notice('بنر با موفقیت ذخیره شد.', 'success');
+      await loadBanners();
+    } catch (error) {
+      notice('خطا در ذخیره بنر: ' + error.message, 'error');
+    } finally {
+      $('saveBannerBtn').disabled = false;
+    }
+  }
+
+  async function deleteBanner(id) {
+    if (!confirm('این بنر حذف شود؟')) return;
+
+    const { error } = await supabase.from('home_banners').delete().eq('id', id);
+    if (error) return notice('خطا در حذف بنر: ' + error.message, 'error');
+
+    notice('بنر حذف شد.', 'success');
+    await loadBanners();
+  }
+
+  async function loadSettings() {
+    const { data, error } = await supabase
+      .from('site_settings')
+      .select('*')
+      .eq('id', 1)
+      .maybeSingle();
+
+    if (error) return notice('خطا در دریافت تنظیمات: ' + error.message, 'error');
+
+    $('siteStatus').value = data?.site_status || 'normal';
+    $('statusTitle').value = data?.status_title || '';
+    $('statusMessage').value = data?.status_message || '';
+    $('statusImage').value = data?.status_image || '';
+  }
+
+  async function saveSettings() {
+    const payload = {
+      id: 1,
+      site_status: $('siteStatus').value,
+      status_title: $('statusTitle').value.trim(),
+      status_message: $('statusMessage').value.trim(),
+      status_image: $('statusImage').value.trim() || null,
+      updated_at: new Date().toISOString()
+    };
+
+    const { error } = await supabase
+      .from('site_settings')
+      .upsert(payload, { onConflict: 'id' });
+
+    if (error) return notice('خطا در ذخیره تنظیمات: ' + error.message, 'error');
+
+    notice('تنظیمات وضعیت سایت ذخیره شد.', 'success');
+  }
+
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => showPage(btn.dataset.page));
+  });
+
+  $('newContentBtn').addEventListener('click', openContentForm);
+  $('cancelContentBtn').addEventListener('click', closeContentForm);
+  $('saveContentBtn').addEventListener('click', saveContent);
+
+  $('newBannerBtn').addEventListener('click', openBannerForm);
+  $('cancelBannerBtn').addEventListener('click', closeBannerForm);
+  $('saveBannerBtn').addEventListener('click', saveBanner);
+
+  $('saveSettingsBtn').addEventListener('click', saveSettings);
+
+  $('logoutBtn').addEventListener('click', async () => {
+    await supabase.auth.signOut();
+    location.replace('login.html');
+  });
+
+  checkAdmin()
+    .then(ok => {
+      if (!ok) return;
+      $('loading').classList.add('hidden');
+      $('adminApp').classList.remove('hidden');
+      showPage('dashboard');
+    })
+    .catch(error => {
+      $('loading').textContent = 'خطا در راه‌اندازی پنل: ' + error.message;
+    });
+})();
+</script>
 </body>
 </html>
