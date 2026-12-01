@@ -1145,3 +1145,89 @@ footer {
     font-size:25px;
   }
 }
+/* =========================
+   NGN845 MAINTENANCE SCREEN
+========================= */
+
+#maintenanceScreen {
+    position:fixed;
+    inset:0;
+    z-index:99999;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    min-height:100vh;
+    padding:25px;
+    background:
+        radial-gradient(
+            ellipse at 50% 20%,
+            rgba(255,48,59,.15),
+            transparent 55%
+        ),
+        var(--bg);
+    color:var(--text);
+    text-align:center;
+    direction:rtl;
+    font-family:'Vazirmatn',sans-serif;
+}
+
+#maintenanceScreen .maintenance-content {
+    width:min(520px,100%);
+    padding:45px 25px;
+    background:linear-gradient(
+        145deg,
+        var(--panel2),
+        var(--panel)
+    );
+    border:1px solid rgba(255,48,59,.3);
+    border-radius:25px;
+    box-shadow:0 20px 60px rgba(0,0,0,.35);
+    animation:maintenanceAppear .6s ease;
+}
+
+#maintenanceScreen h1 {
+    color:var(--red);
+    font-size:clamp(35px,8vw,55px);
+    font-weight:900;
+    letter-spacing:2px;
+    margin-bottom:22px;
+    text-shadow:0 0 25px rgba(255,48,59,.3);
+}
+
+#maintenanceScreen p {
+    color:var(--muted);
+    font-size:14px;
+    line-height:2.5;
+    white-space:pre-line;
+}
+
+#maintenanceScreen .maintenance-content::before {
+    content:"⚙";
+    display:block;
+    font-size:48px;
+    color:var(--red);
+    margin-bottom:20px;
+    animation:maintenanceRotate 8s linear infinite;
+}
+
+@keyframes maintenanceAppear {
+    from {
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to {
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes maintenanceRotate {
+    from {
+        transform:rotate(0deg);
+    }
+
+    to {
+        transform:rotate(360deg);
+    }
+}
