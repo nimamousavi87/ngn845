@@ -5,85 +5,213 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#080808">
+    <meta name="robots" content="noindex, nofollow">
     <title>NGN845 | پنل مدیریت</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        #authLoading {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ff2525;
+            font-family: sans-serif;
+        }
+
+        #adminContent {
+            display: none;
+        }
+
+        .logout-btn {
+            background: #e91e2b;
+            color: white;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 9px;
+            font-family: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .logout-btn:hover {
+            background: #ff3030;
+        }
+
+        #authError {
+            display: none;
+            color: #ff7777;
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
 </head>
+
 <body>
 
-<div class="admin-layout">
+    <div id="authLoading">در حال بررسی دسترسی مدیر...</div>
+    <div id="authError"></div>
 
-    <aside class="sidebar">
-        <div class="logo">NGN845</div>
+    <div id="adminContent">
 
-        <nav>
-            <a href="index.html" class="active">🏠 داشبورد</a>
-            <a href="banners.html">🖼️ بنرهای صفحه اصلی</a>
-            <a href="projects.html">📁 مدیریت پروژه‌ها</a>
-            <a href="tutorials.html">🎓 مدیریت آموزش‌ها</a>
-            <a href="software.html">💻 نرم‌افزارها</a>
-            <a href="laboratory.html">🧪 آزمایشگاه</a>
-            <a href="vpn.html">🛡️ مدیریت VPN</a>
-            <a href="settings.html">⚙️ تنظیمات سایت</a>
-        </nav>
-    </aside>
+        <div class="admin-layout">
 
-    <main class="main-content">
+            <aside class="sidebar">
+                <div class="logo">NGN845</div>
 
-        <header class="topbar">
-            <div>
-                <h1>داشبورد مدیریت</h1>
-                <p style="color:#999;margin-top:7px">
-                    به پنل مدیریت NGN845 خوش آمدید
-                </p>
-            </div>
+                <nav>
+                    <a href="index.html" class="active">🏠 داشبورد</a>
+                    <a href="banners.html">🖼️ بنرهای صفحه اصلی</a>
+                    <a href="projects.html">📁 مدیریت پروژه‌ها</a>
+                    <a href="tutorials.html">🎓 مدیریت آموزش‌ها</a>
+                    <a href="software.html">💻 نرم‌افزارها</a>
+                    <a href="laboratory.html">🧪 آزمایشگاه</a>
+                    <a href="vpn.html">🛡️ مدیریت VPN</a>
+                    <a href="settings.html">⚙️ تنظیمات سایت</a>
+                </nav>
+            </aside>
 
-            <span class="status">● پنل در حال آماده‌سازی</span>
-        </header>
+            <main class="main-content">
 
-        <section class="dashboard-grid">
+                <header class="topbar">
+                    <div>
+                        <h1>داشبورد مدیریت</h1>
+                        <p style="color:#999;margin-top:7px">
+                            به پنل مدیریت NGN845 خوش آمدید
+                        </p>
+                    </div>
 
-            <div class="dashboard-card">
-                <h3>بنرهای صفحه اصلی</h3>
-                <strong>—</strong>
-            </div>
+                    <button class="logout-btn" id="logoutButton">
+                        خروج از حساب
+                    </button>
+                </header>
 
-            <div class="dashboard-card">
-                <h3>پروژه‌ها</h3>
-                <strong>—</strong>
-            </div>
+                <section class="dashboard-grid">
 
-            <div class="dashboard-card">
-                <h3>آموزش‌ها</h3>
-                <strong>—</strong>
-            </div>
+                    <div class="dashboard-card">
+                        <h3>بنرهای صفحه اصلی</h3>
+                        <strong>—</strong>
+                    </div>
 
-            <div class="dashboard-card">
-                <h3>نرم‌افزارها</h3>
-                <strong>—</strong>
-            </div>
+                    <div class="dashboard-card">
+                        <h3>پروژه‌ها</h3>
+                        <strong>—</strong>
+                    </div>
 
-            <div class="dashboard-card">
-                <h3>آزمایشگاه</h3>
-                <strong>—</strong>
-            </div>
+                    <div class="dashboard-card">
+                        <h3>آموزش‌ها</h3>
+                        <strong>—</strong>
+                    </div>
 
-            <div class="dashboard-card">
-                <h3>سرویس‌های VPN</h3>
-                <strong>—</strong>
-            </div>
+                    <div class="dashboard-card">
+                        <h3>نرم‌افزارها</h3>
+                        <strong>—</strong>
+                    </div>
 
-        </section>
+                    <div class="dashboard-card">
+                        <h3>آزمایشگاه</h3>
+                        <strong>—</strong>
+                    </div>
 
-        <section class="dashboard-card" style="margin-top:25px">
-            <h3>وضعیت وب‌سایت</h3>
-            <p style="margin-top:12px">
-                وضعیت سایت هنوز به سیستم مدیریت متصل نشده است.
-            </p>
-        </section>
+                    <div class="dashboard-card">
+                        <h3>سرویس‌های VPN</h3>
+                        <strong>—</strong>
+                    </div>
 
-    </main>
+                </section>
 
-</div>
+                <section class="dashboard-card" style="margin-top:25px">
+                    <h3>وضعیت وب‌سایت</h3>
+                    <p style="margin-top:12px">
+                        وضعیت سایت هنوز به سیستم مدیریت متصل نشده است.
+                    </p>
+                </section>
+
+            </main>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+
+    <script>
+        const supabaseClient = window.supabase.createClient(
+            window.SUPABASE_URL,
+            window.SUPABASE_PUBLISHABLE_KEY
+        );
+
+        const loading = document.getElementById('authLoading');
+        const content = document.getElementById('adminContent');
+        const authError = document.getElementById('authError');
+
+        function showError(message) {
+            loading.style.display = 'none';
+            authError.textContent = message;
+            authError.style.display = 'block';
+        }
+
+        async function checkAdminAccess() {
+            try {
+                const { data: sessionData, error: sessionError } =
+                    await supabaseClient.auth.getSession();
+
+                if (sessionError) throw sessionError;
+
+                const session = sessionData.session;
+
+                if (!session) {
+                    window.location.replace('login.html');
+                    return;
+                }
+
+                const { data: admin, error: adminError } =
+                    await supabaseClient
+                        .from('admin_users')
+                        .select('user_id')
+                        .eq('user_id', session.user.id)
+                        .maybeSingle();
+
+                if (adminError) throw adminError;
+
+                if (!admin) {
+                    await supabaseClient.auth.signOut();
+                    window.location.replace('login.html');
+                    return;
+                }
+
+                loading.style.display = 'none';
+                content.style.display = 'block';
+
+            } catch (error) {
+                console.error('Admin authentication error:', error);
+                showError(
+                    'بررسی دسترسی انجام نشد. اتصال Supabase و تنظیمات امنیتی را بررسی کنید.'
+                );
+            }
+        }
+
+        document.getElementById('logoutButton')
+            .addEventListener('click', async function() {
+
+                this.disabled = true;
+                this.textContent = 'در حال خروج...';
+
+                const { error } = await supabaseClient.auth.signOut();
+
+                if (error) {
+                    this.disabled = false;
+                    this.textContent = 'خروج از حساب';
+                    alert('خروج انجام نشد. دوباره تلاش کنید.');
+                    return;
+                }
+
+                window.location.replace('login.html');
+            });
+
+        checkAdminAccess();
+    </script>
 
 </body>
 </html>
