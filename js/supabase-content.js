@@ -60,9 +60,28 @@
         }
 
         if (message) {
-            message.textContent =
+            const messageText =
                 settings.status_message ||
                 "سایت در حال بروزرسانی است.";
+
+            // Escape text before adding safe Telegram links
+            const escapedMessage = escapeHTML(messageText);
+
+            const linkedMessage = escapedMessage.replace(
+                /@([A-Za-z0-9_]{5,32})\b/g,
+                (match, username) => {
+                    return `
+                        <a
+                            href="https://t.me/${username}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="maintenance-telegram-button"
+                        >@${username}</a>
+                    `;
+                }
+            );
+
+            message.innerHTML = linkedMessage;
         }
 
         // Hide all other direct children of body
@@ -376,7 +395,6 @@
 
     async function initializeNGN845() {
 
-        // Check Supabase library
         if (
             !window.supabase ||
             typeof window.supabase.createClient !== "function"
@@ -387,7 +405,6 @@
             return;
         }
 
-        // Check Supabase configuration
         if (
             !window.SUPABASE_URL ||
             !window.SUPABASE_PUBLISHABLE_KEY
@@ -398,13 +415,12 @@
             return;
         }
 
-        // Create Supabase client
         window.ngn845Supabase = window.supabase.createClient(
             window.SUPABASE_URL,
             window.SUPABASE_PUBLISHABLE_KEY
         );
 
-        // Check website status BEFORE loading content
+        // Check website status before loading content
         const maintenanceActive = await loadSiteStatus();
 
         if (maintenanceActive) {
