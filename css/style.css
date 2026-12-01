@@ -1231,3 +1231,22 @@ footer {
         transform:rotate(360deg);
     }
 }
+.maintenance-telegram-button {
+    display: inline-block;
+    margin: 12px 5px;
+    padding: 11px 24px;
+    color: #fff !important;
+    background: linear-gradient(135deg, #229ED9, #147EBA);
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none !important;
+    box-shadow: 0 5px 20px rgba(34,158,217,.25);
+    transition: .25s ease;
+}
+
+.maintenance-telegram-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(34,158,217,.4);
+}
