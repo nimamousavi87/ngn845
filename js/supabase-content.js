@@ -214,6 +214,88 @@
         return safeURL(result.data?.publicUrl);
     }
 
+    // =========================
+    // SITE STATUS
+    // =========================
+
+    function showMaintenance(settings) {
+        const screen = document.getElementById("maintenanceScreen");
+
+        if (!screen) {
+            console.error(
+                "NGN845: عنصر maintenanceScreen در HTML پیدا نشد."
+            );
+            return false;
+        }
+
+        const title = document.getElementById("maintenanceTitle");
+        const message = document.getElementById("maintenanceMessage");
+
+        if (title) {
+            title.textContent =
+                settings.status_title || "NGN845";
+        }
+
+        if (message) {
+            message.textContent =
+                settings.status_message ||
+                "سایت در حال بروزرسانی است. به‌زودی برمی‌گردیم.";
+        }
+
+        // مخفی کردن تمام بخش‌های سایت به جز صفحه تعمیرات
+        Array.from(document.body.children).forEach(element => {
+            if (element !== screen) {
+                element.style.display = "none";
+            }
+        });
+
+        screen.style.display = "flex";
+        document.body.style.overflow = "hidden";
+
+        console.log("NGN845: حالت تعمیرات فعال شد.");
+
+        return true;
+    }
+
+    async function loadSiteStatus() {
+        const { data, error } = await window.ngn845Supabase
+            .from("site_settings")
+            .select("site_status, status_title, status_message, status_image")
+            .eq("id", 1)
+            .maybeSingle();
+
+        if (error) {
+            console.error(
+                "NGN845: خطا در دریافت وضعیت سایت:",
+                error
+            );
+
+            // در صورت خطای ارتباط، سایت عادی نمایش داده می‌شود.
+            return false;
+        }
+
+        if (!data) {
+            console.log(
+                "NGN845: تنظیمات وضعیت سایت ثبت نشده است."
+            );
+            return false;
+        }
+
+        const status = data.site_status || "normal";
+
+        if (status === "maintenance" || status === "disabled") {
+            return showMaintenance(data);
+        }
+
+        console.log("NGN845: وضعیت سایت عادی است.");
+
+        return false;
+    }
+
+    // =========================
+    // INITIALIZATION
+    // =========================
+
     async function initializeNGN845() {
         if (
             !window.supabase ||
@@ -235,6 +317,15 @@
             window.SUPABASE_URL,
             window.SUPABASE_PUBLISHABLE_KEY
         );
+
+        // ابتدا وضعیت سایت بررسی می‌شود.
+        const maintenanceActive = await loadSiteStatus();
+
+        // اگر سایت در حالت تعمیرات باشد،
+        // محتوای عادی و بنرها بارگذاری نمی‌شوند.
+        if (maintenanceActive) {
+            return;
+        }
 
         await Promise.all([
 
@@ -271,7 +362,7 @@
         ]);
 
         console.log(
-            "NGN845: اتصال نرم‌افزارها، آزمایشگاه و بنرها موفق بود."
+            "NGN845: اتصال محتوا، بنرها و وضعیت سایت موفق بود."
         );
     }
 
