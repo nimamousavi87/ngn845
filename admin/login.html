@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+    <title>ورود مدیر | NGN845</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at top, #241010, #080808 55%);
+        }
+
+        .login-box {
+            width: 100%;
+            max-width: 420px;
+            padding: 35px;
+            background: #111;
+            border: 1px solid rgba(255, 37, 37, .25);
+            border-radius: 20px;
+            box-shadow: 0 20px 70px rgba(0,0,0,.5);
+        }
+
+        .login-logo {
+            text-align: center;
+            color: #ff2525;
+            font-size: 35px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .login-subtitle {
+            text-align: center;
+            color: #999;
+            font-size: 13px;
+            margin-bottom: 32px;
+        }
+
+        .login-box label {
+            display: block;
+            color: #ddd;
+            font-size: 13px;
+            margin: 17px 0 8px;
+        }
+
+        .login-box input {
+            width: 100%;
+            padding: 14px;
+            color: white;
+            background: #080808;
+            border: 1px solid #292929;
+            border-radius: 10px;
+            outline: none;
+            direction: ltr;
+            text-align: left;
+        }
+
+        .login-box input:focus {
+            border-color: #ff2525;
+        }
+
+        .login-box button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            color: white;
+            background: #e91e2b;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .login-box button:hover {
+            background: #ff3030;
+        }
+
+        .login-box button:disabled {
+            opacity: .6;
+            cursor: wait;
+        }
+
+        #message {
+            display: none;
+            margin-top: 18px;
+            padding: 12px;
+            border-radius: 9px;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        #message.error {
+            display: block;
+            color: #ff7777;
+            background: rgba(255, 30, 30, .1);
+        }
+
+        #message.success {
+            display: block;
+            color: #6be6a3;
+            background: rgba(40, 200, 120, .1);
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="login-box">
+
+        <div class="login-logo">NGN845</div>
+
+        <p class="login-subtitle">
+            پنل اختصاصی مدیریت وب‌سایت
+        </p>
+
+        <form id="loginForm">
+
+            <label for="email">ایمیل مدیر</label>
+            <input
+                type="email"
+                id="email"
+                placeholder="admin@example.com"
+                autocomplete="username"
+                required
+            >
+
+            <label for="password">رمز عبور</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="رمز عبور حساب مدیر"
+                autocomplete="current-password"
+                required
+            >
+
+            <button type="submit" id="loginButton">
+                ورود به پنل مدیریت
+            </button>
+
+            <div id="message" role="status"></div>
+
+        </form>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+
+    <script>
+        const client = window.supabase.createClient(
+            window.SUPABASE_URL,
+            window.SUPABASE_PUBLISHABLE_KEY
+        );
+
+        const form = document.getElementById('loginForm');
+        const button = document.getElementById('loginButton');
+        const message = document.getElementById('message');
+
+        function showMessage(text, type) {
+            message.textContent = text;
+            message.className = type;
+        }
+
+        async function verifyAdmin(userId) {
+            const { data, error } = await client
+                .from('admin_users')
+                .select('user_id')
+                .eq('user_id', userId)
+                .maybeSingle();
+
+            if (error) {
+                console.error(error);
+                return false;
+            }
+
+            return !!data;
+        }
+
+        form.addEventListener('submit', async function(event) {
+            event.preventDefault();
+
+            button.disabled = true;
+            button.textContent = 'در حال بررسی...';
+            message.className = '';
+            message.textContent = '';
+
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+
+            try {
+                const { data, error } = await client.auth.signInWithPassword({
+                    email,
+                    password
+                });
+
+                if (error) {
+                    showMessage('ایمیل یا رمز عبور صحیح نیست.', 'error');
+                    return;
+                }
+
+                const isAdmin = await verifyAdmin(data.user.id);
+
+                if (!isAdmin) {
+                    await client.auth.signOut();
+                    showMessage('این حساب دسترسی مدیریت ندارد.', 'error');
+                    return;
+                }
+
+                showMessage('ورود موفق بود. در حال انتقال...', 'success');
+
+                window.location.replace('index.html');
+
+            } catch (error) {
+                console.error(error);
+                showMessage('ارتباط با سرور برقرار نشد. دوباره تلاش کن.', 'error');
+
+            } finally {
+                button.disabled = false;
+                button.textContent = 'ورود به پنل مدیریت';
+            }
+        });
+
+        async function checkExistingSession() {
+            const { data } = await client.auth.getSession();
+
+            if (data.session) {
+                const isAdmin = await verifyAdmin(data.session.user.id);
+
+                if (isAdmin) {
+                    window.location.replace('index.html');
+                }
+            }
+        }
+
+        checkExistingSession();
+    </script>
+
+</body>
+</html>
