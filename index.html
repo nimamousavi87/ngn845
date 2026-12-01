@@ -8,14 +8,12 @@
     <meta name="theme-color" content="#080808">
 
     <title>NGN845 | By Nima</title>
-
     <meta name="description" content="NGN845 | By Nima - Technology, AI, Android, VPN and computer services.">
 
     <link rel="icon" href="favicon.ico" type="image/x-icon">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="css/style.css">
@@ -26,7 +24,6 @@
     <!-- HEADER -->
     <header id="header">
         <div class="container header-inner">
-
             <div class="header-top">
 
                 <button id="themeToggle"
@@ -54,7 +51,6 @@
                 </button>
 
             </div>
-
         </div>
     </header>
 
@@ -191,6 +187,7 @@
         <section id="projects" class="page">
             <div class="container">
 
+                <!-- PROJECTS MAIN -->
                 <div id="projectsMain" class="subpage active">
 
                     <div class="section-title">
@@ -198,6 +195,7 @@
                         <p>ایده‌ها به پروژه تبدیل می‌شن!</p>
                     </div>
 
+                    <!-- ONLY TWO MAIN CATEGORIES -->
                     <div class="card-grid">
 
                         <div class="big-card" onclick="showProjectView('apps')">
@@ -224,13 +222,10 @@
 
                     </div>
 
-                    <!-- DYNAMIC PROJECTS -->
-                    <div id="dynamicProjects" class="card-grid"></div>
-
                 </div>
 
 
-                <!-- APPS -->
+                <!-- SOFTWARE -->
                 <div id="apps" class="subpage">
 
                     <button class="back-button" onclick="showProjectView('main')">
@@ -242,6 +237,7 @@
                         <p>اپلیکیشن‌هایی برای ساده‌تر کردن کارهای روزمره.</p>
                     </div>
 
+                    <!-- EXISTING POOLYAR -->
                     <div class="app-card">
                         <div class="app-icon">P</div>
 
@@ -252,16 +248,17 @@
                         </div>
                     </div>
 
-                    <!-- DYNAMIC SOFTWARE -->
+                    <!-- DYNAMIC SOFTWARE FROM SUPABASE -->
                     <div id="dynamicSoftware" class="card-grid"></div>
 
                     <div class="notice">
                         نرم‌افزارهای بیشتری در آینده به این بخش اضافه خواهند شد.
                     </div>
+
                 </div>
 
 
-                <!-- LAB -->
+                <!-- LAB MAIN -->
                 <div id="lab" class="subpage">
 
                     <button class="back-button" onclick="showProjectView('main')">
@@ -270,33 +267,61 @@
 
                     <div class="sub-title">
                         <h2>آزمایشگاه <span>NGN845</span></h2>
-                        <p>وارد دنیای سیستم‌عامل‌ها، کامپیوتر و تکنولوژی شو.</p>
+                        <p>سیستم‌عامل موردنظرت رو انتخاب کن.</p>
                     </div>
 
                     <div class="os-grid">
 
-                        <div class="os-card locked">
+                        <!-- ANDROID -->
+                        <div class="os-card active"
+                             onclick="showProjectView('android')">
                             <div class="os-icon">🤖</div>
                             <h3>Android</h3>
                             <p>آموزش‌ها و پروژه‌های اندروید</p>
-                            <span class="status status-soon">به‌زودی</span>
+                            <span class="status status-active">ورود به بخش</span>
                         </div>
 
-                        <div class="os-card active" onclick="showProjectView('windows')">
+                        <!-- WINDOWS -->
+                        <div class="os-card active"
+                             onclick="showProjectView('windows')">
                             <div class="os-icon">🪟</div>
                             <h3>Windows</h3>
                             <p>آموزش و پروژه‌های ویندوز</p>
-                            <span class="status status-active">فعال</span>
+                            <span class="status status-active">ورود به بخش</span>
                         </div>
 
-                        <div class="os-card locked">
+                        <!-- LINUX -->
+                        <div class="os-card active"
+                             onclick="showProjectView('linux')">
                             <div class="os-icon">🐧</div>
                             <h3>Linux</h3>
                             <p>آموزش و پروژه‌های لینوکس</p>
-                            <span class="status status-soon">به‌زودی</span>
+                            <span class="status status-active">ورود به بخش</span>
                         </div>
 
                     </div>
+                </div>
+
+
+                <!-- ANDROID -->
+                <div id="android" class="subpage">
+
+                    <button class="back-button" onclick="showProjectView('lab')">
+                        → بازگشت به آزمایشگاه
+                    </button>
+
+                    <div class="sub-title">
+                        <h2>آزمایشگاه <span>Android</span></h2>
+                        <p>آموزش‌ها، برنامه‌ها و پروژه‌های اندروید.</p>
+                    </div>
+
+                    <!-- DYNAMIC ANDROID CONTENT -->
+                    <div id="dynamicAndroid" class="card-grid"></div>
+
+                    <div class="notice">
+                        آموزش‌ها و پروژه‌های اندروید به‌مرور اضافه می‌شوند.
+                    </div>
+
                 </div>
 
 
@@ -312,6 +337,7 @@
                         <p>آموزش‌ها و پروژه‌های سیستم‌عامل ویندوز.</p>
                     </div>
 
+                    <!-- EXISTING WINDOWS LESSON -->
                     <div class="lesson-card">
                         <span class="lesson-label">اولین پروژه</span>
 
@@ -327,9 +353,35 @@ echo This is my first Batch project.
 pause</code></pre>
                     </div>
 
+                    <!-- DYNAMIC WINDOWS CONTENT -->
+                    <div id="dynamicWindows" class="card-grid"></div>
+
                     <div class="notice">
                         آموزش‌ها و پروژه‌های بیشتری به‌زودی اضافه می‌شوند.
                     </div>
+
+                </div>
+
+
+                <!-- LINUX -->
+                <div id="linux" class="subpage">
+
+                    <button class="back-button" onclick="showProjectView('lab')">
+                        → بازگشت به آزمایشگاه
+                    </button>
+
+                    <div class="sub-title">
+                        <h2>آزمایشگاه <span>Linux</span></h2>
+                        <p>آموزش‌ها، دستورات و پروژه‌های لینوکس.</p>
+                    </div>
+
+                    <!-- DYNAMIC LINUX CONTENT -->
+                    <div id="dynamicLinux" class="card-grid"></div>
+
+                    <div class="notice">
+                        آموزش‌ها و پروژه‌های لینوکس به‌مرور اضافه می‌شوند.
+                    </div>
+
                 </div>
 
             </div>
@@ -346,9 +398,7 @@ pause</code></pre>
                 </div>
 
                 <div class="vpn-intro">
-                    <div class="vpn-intro-icon">
-                        💻
-                    </div>
+                    <div class="vpn-intro-icon">💻</div>
 
                     <div>
                         <h3>روی کمک من حساب کن!</h3>
@@ -406,7 +456,6 @@ pause</code></pre>
                 </div>
 
                 <div class="telegram-channel">
-
                     <h3>چطور درخواست بدی؟</h3>
 
                     <p>
@@ -419,7 +468,6 @@ pause</code></pre>
                        rel="noopener noreferrer">
                         ارسال پیام در تلگرام
                     </a>
-
                 </div>
 
             </div>
@@ -447,13 +495,10 @@ pause</code></pre>
 
                     <div>
                         <h3>NGNVPN</h3>
-                        <p>
-                            وقتی راه‌ها بسته‌اند، NGNVPN همراه شماست.
-                        </p>
+                        <p>وقتی راه‌ها بسته‌اند، NGNVPN همراه شماست.</p>
                     </div>
 
                 </div>
-
 
                 <div class="plans">
 
@@ -488,7 +533,6 @@ pause</code></pre>
 
                     </div>
 
-
                     <div class="plan featured">
 
                         <div class="plan-top">
@@ -521,7 +565,6 @@ pause</code></pre>
                     </div>
 
                 </div>
-
 
                 <div class="telegram-channel">
 
@@ -590,7 +633,6 @@ pause</code></pre>
 
                         </a>
 
-
                         <a href="https://t.me/nima_001"
                            class="contact-button"
                            target="_blank"
@@ -633,9 +675,10 @@ pause</code></pre>
     <script src="js/navigation.js"></script>
     <script src="js/theme.js"></script>
     <script src="js/app.js"></script>
-    
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="admin/config.js"></script>
-<script src="js/supabase-content.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="admin/config.js"></script>
+    <script src="js/supabase-content.js"></script>
+
 </body>
 </html>
