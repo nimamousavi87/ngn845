@@ -629,29 +629,134 @@
     </main>
 
 
-    <!-- فوتر -->
-    <footer class="footer">
+    <!-- بخش راه‌های ارتباط با ما -->
+    <style>
+        .contact-footer {
+            padding: 55px 20px;
+            background: #090817;
+            border-top: 1px solid rgba(255,255,255,.08);
+            text-align: center;
+        }
 
-        <a href="index.html" class="logo">
-            <span class="logo-icon">N</span>
-            <span>NGN<span class="purple">845</span></span>
-        </a>
+        .contact-footer h2 {
+            color: #fff;
+            font-size: 25px;
+            margin: 0 0 12px;
+        }
 
-        <p>فروشگاه خدمات و محصولات دیجیتال NGN845</p>
+        .contact-footer > p {
+            color: #aaa5bd;
+            font-size: 14px;
+            margin: 0 0 30px;
+        }
 
-        <div class="footer-links">
-            <a href="index.html">خانه</a>
-            <a href="pages/ai-accounts.html">هوش مصنوعی</a>
-            <a href="pages/telegram.html">خدمات تلگرام</a>
-            <a href="pages/vpn.html">VPN</a>
-            <a href="#contact">ارتباط با ما</a>
-            <a href="https://t.me/nima_001" target="_blank" rel="noopener">تلگرام</a>
+        .contact-footer-links {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .contact-social {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            min-width: 230px;
+            padding: 16px 22px;
+            border: 1px solid rgba(255,255,255,.09);
+            background: #141225;
+            border-radius: 15px;
+            color: white;
+            text-decoration: none;
+            transition: .25s ease;
+            text-align: right;
+        }
+
+        .contact-social:hover {
+            transform: translateY(-5px);
+            border-color: #9470ef;
+            background: #1b1732;
+        }
+
+        .contact-social svg {
+            width: 35px;
+            height: 35px;
+            flex-shrink: 0;
+        }
+
+        .contact-social strong {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .contact-social span {
+            display: block;
+            color: #aaa5bd;
+            direction: ltr;
+            font-size: 13px;
+        }
+
+        @media(max-width:550px) {
+            .contact-footer-links {
+                flex-direction: column;
+            }
+
+            .contact-social {
+                width: min(100%, 330px);
+            }
+        }
+    </style>
+
+    <footer class="contact-footer" id="contact">
+        <h2>راه‌های ارتباط با ما</h2>
+        <p>برای مشاوره، استعلام قیمت و ثبت سفارش با ما در ارتباط باش.</p>
+
+        <div class="contact-footer-links">
+
+            <!-- Telegram -->
+            <a class="contact-social"
+               href="https://t.me/nima_001"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="ارتباط با ما در تلگرام">
+
+                <svg viewBox="0 0 24 24" fill="#229ED9"
+                     xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M22 2 2.8 9.4c-1.3.5-1.3 1.2-.2 1.5l4.9 1.5 1.9 6c.2.7.1 1 .8 1 .5 0 .8-.2 1.1-.5l2.8-2.7 5.8 4.3c1.1.6 1.9.3 2.2-1L24 3.8C24.3 2.2 23.4 1.5 22 2ZM8.2 12.1l11.5-7.3c.6-.4 1.1-.2.7.2l-9.5 8.6-.4 4.1-2.3-5.6Z"/>
+                </svg>
+
+                <div>
+                    <strong>تلگرام</strong>
+                    <span>@nima_001</span>
+                </div>
+            </a>
+
+            <!-- Instagram -->
+            <a class="contact-social"
+               href="https://www.instagram.com/nima.001n/"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="مشاهده صفحه اینستاگرام ما">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="#E668A5"
+                     stroke-width="1.8"
+                     xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="5"/>
+                    <circle cx="12" cy="12" r="4"/>
+                    <circle cx="17.5" cy="6.8" r="1" fill="#E668A5" stroke="none"/>
+                </svg>
+
+                <div>
+                    <strong>اینستاگرام</strong>
+                    <span>nima.001n</span>
+                </div>
+            </a>
+
         </div>
-
-        <div class="copyright">
-            © تمامی حقوق برای NGN845 محفوظ است.
-        </div>
-
     </footer>
 
 
