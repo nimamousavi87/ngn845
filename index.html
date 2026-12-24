@@ -5,23 +5,246 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#090713">
-
-    <meta name="description" content="فروشگاه دیجیتال NGN845؛ ارائه خدمات هوش مصنوعی، تلگرام و سرور VPN">
-
-    <title>NGN845 | فروشگاه دیجیتال</title>
+    <meta name="description" content="NGN845؛ فروشگاه خدمات دیجیتال، هوش مصنوعی، خدمات تلگرام و VPN">
+    <title>NGN845 | دنیای خدمات دیجیتال</title>
 
     <link rel="stylesheet" href="assets/css/style.css">
+
+    <style>
+        /* Welcome Modal */
+        .welcome-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(5, 3, 15, .82);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .welcome-box {
+            width: 100%;
+            max-width: 490px;
+            padding: 34px 28px;
+            text-align: center;
+            color: #fff;
+            background: linear-gradient(145deg, #19122d, #0d0a19);
+            border: 1px solid rgba(164, 100, 255, .35);
+            border-radius: 24px;
+            box-shadow: 0 25px 90px rgba(112, 47, 220, .22);
+            animation: welcomeIn .45s ease;
+        }
+
+        .welcome-icon {
+            width: 68px;
+            height: 68px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 20px;
+            border-radius: 20px;
+            color: white;
+            font-size: 30px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #9b4dff, #5422c8);
+            box-shadow: 0 8px 30px rgba(132, 65, 255, .35);
+        }
+
+        .welcome-box h2 {
+            margin: 0 0 16px;
+            font-size: 24px;
+            color: #fff;
+        }
+
+        .welcome-box p {
+            color: #c8c0d8;
+            font-size: 14px;
+            line-height: 2.2;
+            margin: 10px 0;
+        }
+
+        .welcome-box .welcome-subtitle {
+            color: #bd8cff;
+            font-size: 17px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .welcome-box .welcome-end {
+            color: #e2cfff;
+            margin: 18px 0 24px;
+        }
+
+        .welcome-close {
+            width: 100%;
+            padding: 14px 20px;
+            border: 0;
+            border-radius: 13px;
+            color: white;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            background: linear-gradient(110deg, #853cff, #5922c5);
+            transition: .25s;
+        }
+
+        .welcome-close:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(132, 65, 255, .3);
+        }
+
+        @keyframes welcomeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(.96);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Home page visual elements */
+        .hero-art-box {
+            width: 100%;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            border-radius: 28px;
+            background:
+                radial-gradient(circle at center, rgba(132, 65, 255, .28), transparent 55%),
+                linear-gradient(145deg, #21133d, #0b0917);
+            border: 1px solid rgba(155, 95, 255, .2);
+        }
+
+        .hero-art-symbol {
+            width: 145px;
+            height: 145px;
+            display: grid;
+            place-items: center;
+            border-radius: 35px;
+            font-size: 62px;
+            font-weight: 900;
+            color: white;
+            background: linear-gradient(145deg, #a35bff, #4820a6);
+            box-shadow: 0 0 70px rgba(137, 65, 255, .45);
+            transform: rotate(-8deg);
+        }
+
+        .hero-art-caption {
+            position: absolute;
+            bottom: 25px;
+            color: #d7c3ff;
+            letter-spacing: 3px;
+            font-weight: bold;
+        }
+
+        .home-intro {
+            max-width: 850px;
+            margin: 0 auto;
+            text-align: center;
+            line-height: 2.2;
+            color: #bdb5ce;
+        }
+
+        .home-service-card {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .home-service-icon {
+            width: 58px;
+            height: 58px;
+            display: grid;
+            place-items: center;
+            border-radius: 17px;
+            font-size: 25px;
+            color: #d9c2ff;
+            background: rgba(142, 76, 255, .15);
+            border: 1px solid rgba(164, 100, 255, .2);
+        }
+
+        .home-service-card p {
+            line-height: 2;
+        }
+
+        @media (max-width: 600px) {
+            .welcome-box {
+                padding: 28px 20px;
+            }
+
+            .welcome-box h2 {
+                font-size: 21px;
+            }
+
+            .hero-art-box {
+                min-height: 220px;
+            }
+
+            .hero-art-symbol {
+                width: 110px;
+                height: 110px;
+                font-size: 48px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-    <!-- نوار بالایی -->
-    <div class="topbar">
-        <div>به فروشگاه دیجیتال NGN845 خوش آمدید</div>
-        <div>پشتیبانی و سفارش از طریق تلگرام</div>
+    <!-- پنجره خوش‌آمدگویی -->
+    <div class="welcome-overlay" id="welcomeModal">
+        <div class="welcome-box" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+
+            <div class="welcome-icon">N</div>
+
+            <h2 id="welcomeTitle">به NGN845 خوش آمدید! ✨</h2>
+
+            <p>
+                از اینکه فروشگاه ما رو برای تهیه خدمات دیجیتال انتخاب کردید،
+                سپاسگزاریم.
+            </p>
+
+            <div class="welcome-subtitle">ما تازه شروع کردیم!</div>
+
+            <p>
+                در حال حاضر، با هدف ارائه خدمات سریع و پاسخ‌گویی بهتر،
+                تمامی سفارش‌ها از طریق پشتیبانی تلگرام ثبت و پیگیری می‌شن.
+            </p>
+
+            <p>
+                برای دریافت قیمت، راهنمایی و ثبت سفارش، کافیه از طریق
+                تلگرام با ما در ارتباط باشید. تیم پشتیبانی در سریع‌ترین
+                زمان ممکن پاسخ‌گوی شما خواهد بود.
+            </p>
+
+            <p class="welcome-end">
+                ممنون که از شروع مسیر NGN845 همراه ما هستید 💜
+            </p>
+
+            <button class="welcome-close" id="closeWelcome" type="button">
+                متوجه شدم
+            </button>
+
+        </div>
     </div>
 
-    <!-- هدر -->
+
+    <!-- نوار بالایی -->
+    <div class="topbar">
+        <div>به دنیای خدمات دیجیتال NGN845 خوش آمدید</div>
+        <div>پشتیبانی و ثبت سفارش از طریق تلگرام</div>
+    </div>
+
+
+    <!-- هدر و منوی اصلی -->
     <header class="header">
 
         <a href="index.html" class="logo">
@@ -30,19 +253,18 @@
         </a>
 
         <nav class="nav">
-            <a href="index.html">خانه</a>
-            <a href="pages/products.html">محصولات</a>
+            <a href="index.html" class="active">خانه</a>
             <a href="pages/ai-accounts.html">هوش مصنوعی</a>
             <a href="pages/telegram.html">خدمات تلگرام</a>
             <a href="pages/vpn.html">VPN</a>
-            <a href="pages/about.html">درباره ما</a>
+            <a href="#contact">ارتباط با ما</a>
         </nav>
 
         <a class="header-btn"
            href="https://t.me/nima_001"
            target="_blank"
            rel="noopener">
-            ارتباط با ما
+            پشتیبانی تلگرام
         </a>
 
     </header>
@@ -50,19 +272,17 @@
 
     <main>
 
-        <!-- اسلایدر اصلی سه حالته -->
+        <!-- اسلایدر اصلی -->
         <section class="hero slider" id="heroSlider">
 
             <div class="slides">
 
-                <!-- اسلاید اول: هوش مصنوعی -->
+                <!-- اسلاید اول -->
                 <article class="slide active">
 
                     <div class="slide-content">
 
-                        <span class="hero-label">
-                            اکانت‌های هوش مصنوعی
-                        </span>
+                        <span class="hero-label">دنیای هوش مصنوعی</span>
 
                         <h1>
                             قدرت هوش مصنوعی،
@@ -71,14 +291,14 @@
                         </h1>
 
                         <p>
-                            دسترسی به ChatGPT و Gemini برای تجربه‌ای
-                            هوشمندتر، سریع‌تر و حرفه‌ای‌تر.
+                            به دنیای ابزارهای هوشمند و اکانت‌های حرفه‌ای
+                            دسترسی داشته باش و امکانات سرویس‌های مختلف
+                            هوش مصنوعی رو کشف کن.
                         </p>
 
                         <div class="hero-buttons">
 
-                            <a href="pages/ai-accounts.html"
-                               class="btn-primary">
+                            <a href="pages/ai-accounts.html" class="btn-primary">
                                 مشاهده خدمات
                             </a>
 
@@ -86,7 +306,7 @@
                                target="_blank"
                                rel="noopener"
                                class="btn-secondary">
-                                استعلام قیمت
+                                پشتیبانی تلگرام
                             </a>
 
                         </div>
@@ -94,23 +314,21 @@
                     </div>
 
                     <div class="slide-art">
-                        <img
-                            src="assets/images/hero-ai.jpg"
-                            alt="خدمات هوش مصنوعی NGN845"
-                        >
+                        <div class="hero-art-box">
+                            <div class="hero-art-symbol">AI</div>
+                            <div class="hero-art-caption">NGN845 DIGITAL</div>
+                        </div>
                     </div>
 
                 </article>
 
 
-                <!-- اسلاید دوم: تلگرام -->
+                <!-- اسلاید دوم -->
                 <article class="slide">
 
                     <div class="slide-content">
 
-                        <span class="hero-label">
-                            خدمات تلگرام
-                        </span>
+                        <span class="hero-label">خدمات تلگرام</span>
 
                         <h1>
                             دنیای تلگرام،
@@ -119,14 +337,14 @@
                         </h1>
 
                         <p>
-                            خرید Telegram Premium، Stars،
-                            Gifts و NFT Gifts.
+                            خدمات متنوع تلگرام از جمله Premium،
+                            Stars، Gifts و امکانات دیگر را در یک بخش
+                            مشاهده کن.
                         </p>
 
                         <div class="hero-buttons">
 
-                            <a href="pages/telegram.html"
-                               class="btn-primary">
+                            <a href="pages/telegram.html" class="btn-primary">
                                 مشاهده خدمات
                             </a>
 
@@ -142,39 +360,37 @@
                     </div>
 
                     <div class="slide-art">
-                        <img
-                            src="assets/images/hero-telegram.jpg"
-                            alt="خدمات تلگرام NGN845"
-                        >
+                        <div class="hero-art-box">
+                            <div class="hero-art-symbol">TG</div>
+                            <div class="hero-art-caption">TELEGRAM SERVICES</div>
+                        </div>
                     </div>
 
                 </article>
 
 
-                <!-- اسلاید سوم: VPN -->
+                <!-- اسلاید سوم -->
                 <article class="slide">
 
                     <div class="slide-content">
 
-                        <span class="hero-label">
-                            سرورهای چندلوکیشنی
-                        </span>
+                        <span class="hero-label">خدمات VPN</span>
 
                         <h1>
                             اتصال متفاوت،
                             <br>
-                            <span>تجربه‌ای آزادتر</span>
+                            <span>انتخابی هوشمندانه</span>
                         </h1>
 
                         <p>
-                            آشنایی با سرویس‌های Multi-Location VPN
-                            و موقعیت‌های مختلف سرور.
+                            با سرویس‌های VPN و سرورهای چندلوکیشنی
+                            آشنا شو و برای دریافت اطلاعات و قیمت
+                            با پشتیبانی در ارتباط باش.
                         </p>
 
                         <div class="hero-buttons">
 
-                            <a href="pages/vpn.html"
-                               class="btn-primary">
+                            <a href="pages/vpn.html" class="btn-primary">
                                 مشاهده خدمات
                             </a>
 
@@ -190,10 +406,10 @@
                     </div>
 
                     <div class="slide-art">
-                        <img
-                            src="assets/images/hero-vpn.jpg"
-                            alt="سرورهای VPN فروشگاه NGN845"
-                        >
+                        <div class="hero-art-box">
+                            <div class="hero-art-symbol">VPN</div>
+                            <div class="hero-art-caption">SECURE CONNECTION</div>
+                        </div>
                     </div>
 
                 </article>
@@ -201,119 +417,90 @@
             </div>
 
 
-            <!-- دکمه های اسلایدر -->
+            <!-- کنترل اسلایدر -->
             <button class="slider-arrow slider-prev"
                     type="button"
-                    aria-label="اسلاید قبلی">
-                ‹
-            </button>
+                    aria-label="اسلاید قبلی">‹</button>
 
             <button class="slider-arrow slider-next"
                     type="button"
-                    aria-label="اسلاید بعدی">
-                ›
-            </button>
+                    aria-label="اسلاید بعدی">›</button>
 
-
-            <!-- نقطه های انتخاب اسلاید -->
             <div class="slider-dots">
-
-                <button class="slider-dot active"
-                        type="button"
-                        aria-label="اسلاید اول">
-                </button>
-
-                <button class="slider-dot"
-                        type="button"
-                        aria-label="اسلاید دوم">
-                </button>
-
-                <button class="slider-dot"
-                        type="button"
-                        aria-label="اسلاید سوم">
-                </button>
-
+                <button class="slider-dot active" type="button" aria-label="اسلاید اول"></button>
+                <button class="slider-dot" type="button" aria-label="اسلاید دوم"></button>
+                <button class="slider-dot" type="button" aria-label="اسلاید سوم"></button>
             </div>
 
         </section>
 
 
-        <!-- دسته بندی خدمات -->
+        <!-- معرفی کوتاه فروشگاه -->
+        <section class="section">
+
+            <div class="section-heading">
+                <span>درباره NGN845</span>
+                <h2>دنیای دیجیتال، بدون محدودیت</h2>
+            </div>
+
+            <div class="home-intro">
+                <p>
+                    NGN845 یک فروشگاه خدمات دیجیتال است که با هدف فراهم
+                    کردن دسترسی آسان به سرویس‌های هوش مصنوعی، خدمات تلگرام،
+                    اشتراک‌های دیجیتال و VPN فعالیت می‌کند.
+                    تلاش ما این است که مسیر دریافت اطلاعات، استعلام قیمت
+                    و ثبت سفارش برای شما ساده و قابل پیگیری باشد.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- دسته‌بندی خدمات -->
         <section class="categories section" id="categories">
 
             <div class="section-heading">
-
                 <span>دسته‌بندی خدمات</span>
-
-                <h2>چه چیزی نیاز داری؟</h2>
-
-                <p>خدمات مورد نظرت رو انتخاب کن.</p>
-
+                <h2>دنیای خدمات ما</h2>
+                <p>بخش مورد نظرت رو انتخاب کن و خدماتش رو ببین.</p>
             </div>
-
 
             <div class="category-grid">
 
-                <a href="pages/ai-accounts.html"
-                   class="category-card">
-
+                <a href="pages/ai-accounts.html" class="category-card">
                     <div class="category-image">
-                        <img
-                            src="assets/images/category-ai.jpg"
-                            alt="اکانت هوش مصنوعی"
-                            loading="lazy"
-                        >
+                        <span class="home-service-icon">✦</span>
                     </div>
-
-                    <h3>اکانت هوش مصنوعی</h3>
-                    <p>ChatGPT و Gemini</p>
-
-                    <span class="category-link">
-                        مشاهده خدمات ←
-                    </span>
-
+                    <h3>هوش مصنوعی</h3>
+                    <p>ChatGPT، Gemini و ابزارهای هوشمند</p>
+                    <span class="category-link">مشاهده خدمات ←</span>
                 </a>
 
-
-                <a href="pages/telegram.html"
-                   class="category-card">
-
+                <a href="pages/telegram.html" class="category-card">
                     <div class="category-image">
-                        <img
-                            src="assets/images/telegram-premium.jpg"
-                            alt="خدمات تلگرام"
-                            loading="lazy"
-                        >
+                        <span class="home-service-icon">➤</span>
                     </div>
-
                     <h3>خدمات تلگرام</h3>
-                    <p>Premium، Stars و Gifts</p>
-
-                    <span class="category-link">
-                        مشاهده خدمات ←
-                    </span>
-
+                    <p>Premium، Stars، Gifts و خدمات دیگر</p>
+                    <span class="category-link">مشاهده خدمات ←</span>
                 </a>
 
-
-                <a href="pages/vpn.html"
-                   class="category-card">
-
+                <a href="pages/vpn.html" class="category-card">
                     <div class="category-image">
-                        <img
-                            src="assets/images/vpn-multilocation.jpg"
-                            alt="سرورهای VPN"
-                            loading="lazy"
-                        >
+                        <span class="home-service-icon">◈</span>
                     </div>
+                    <h3>VPN</h3>
+                    <p>خرید VPN و سرویس‌های چندلوکیشنی</p>
+                    <span class="category-link">مشاهده خدمات ←</span>
+                </a>
 
-                    <h3>سرور VPN</h3>
-                    <p>سرورهای چندلوکیشنی</p>
-
-                    <span class="category-link">
-                        مشاهده خدمات ←
-                    </span>
-
+                <a href="pages/products.html" class="category-card">
+                    <div class="category-image">
+                        <span class="home-service-icon">♫</span>
+                    </div>
+                    <h3>اشتراک‌های موسیقی</h3>
+                    <p>Spotify Premium و YouTube Premium</p>
+                    <span class="category-link">اطلاعات بیشتر ←</span>
                 </a>
 
             </div>
@@ -321,239 +508,63 @@
         </section>
 
 
-        <!-- محصولات محبوب -->
+        <!-- محصولات منتخب -->
         <section class="products section" id="products">
 
             <div class="section-heading">
-
-                <span>انتخاب‌های دیجیتال</span>
-
-                <h2>محصولات محبوب</h2>
-
+                <span>منتخب NGN845</span>
+                <h2>خدمات پرطرفدار</h2>
                 <p>
-                    محصول مورد نظرت رو انتخاب کن و قیمت رو در تلگرام استعلام بگیر.
+                    چند نمونه از خدمات فروشگاه؛ برای مشاهده فهرست کامل
+                    به صفحه هر دسته مراجعه کن.
                 </p>
-
             </div>
-
 
             <div class="product-grid">
 
-
-                <!-- ChatGPT -->
                 <article class="product-card">
-
                     <div class="product-visual ai-visual">
                         <span class="product-symbol">AI</span>
                     </div>
-
                     <div class="product-info">
-
                         <span class="product-tag">هوش مصنوعی</span>
-
                         <h3>اکانت ChatGPT</h3>
-
-                        <p>
-                            دسترسی به امکانات هوش مصنوعی ChatGPT
-                        </p>
-
+                        <p>دسترسی به امکانات هوش مصنوعی ChatGPT</p>
                         <div class="product-bottom">
                             <span>استعلام قیمت</span>
-                            <a href="https://t.me/nima_001"
-                               class="order-link"
-                               target="_blank">
-                                سفارش ↗
-                            </a>
+                            <a href="pages/ai-accounts.html" class="order-link">مشاهده ↗</a>
                         </div>
-
                     </div>
-
                 </article>
 
-
-                <!-- Gemini -->
                 <article class="product-card">
-
-                    <div class="product-visual gemini-visual">
-                        <span class="product-symbol">G</span>
-                    </div>
-
-                    <div class="product-info">
-
-                        <span class="product-tag">هوش مصنوعی</span>
-
-                        <h3>اکانت Gemini</h3>
-
-                        <p>
-                            دسترسی به امکانات هوش مصنوعی Gemini
-                        </p>
-
-                        <div class="product-bottom">
-                            <span>استعلام قیمت</span>
-                            <a href="https://t.me/nima_001"
-                               class="order-link"
-                               target="_blank">
-                                سفارش ↗
-                            </a>
-                        </div>
-
-                    </div>
-
-                </article>
-
-
-                <!-- Telegram Premium -->
-                <article class="product-card">
-
                     <div class="product-visual telegram-visual">
                         <span class="product-symbol">TG</span>
                     </div>
-
                     <div class="product-info">
-
                         <span class="product-tag">خدمات تلگرام</span>
-
                         <h3>Telegram Premium</h3>
-
-                        <p>
-                            خرید اشتراک تلگرام پرمیوم
-                        </p>
-
+                        <p>اطلاعات و استعلام قیمت اشتراک تلگرام</p>
                         <div class="product-bottom">
                             <span>استعلام قیمت</span>
-                            <a href="https://t.me/nima_001"
-                               class="order-link"
-                               target="_blank">
-                                سفارش ↗
-                            </a>
+                            <a href="pages/telegram.html" class="order-link">مشاهده ↗</a>
                         </div>
-
                     </div>
-
                 </article>
 
-
-                <!-- Telegram Stars -->
                 <article class="product-card">
-
-                    <div class="product-visual stars-visual">
-                        <span class="product-symbol">★</span>
-                    </div>
-
-                    <div class="product-info">
-
-                        <span class="product-tag">خدمات تلگرام</span>
-
-                        <h3>Telegram Stars</h3>
-
-                        <p>
-                            خرید ستاره‌های تلگرام
-                        </p>
-
-                        <div class="product-bottom">
-                            <span>استعلام قیمت</span>
-                            <a href="https://t.me/nima_001"
-                               class="order-link"
-                               target="_blank">
-                                سفارش ↗
-                            </a>
-                        </div>
-
-                    </div>
-
-                </article>
-
-
-                <!-- Telegram Gifts -->
-                <article class="product-card">
-
-                    <div class="product-visual gifts-visual">
-                        <span class="product-symbol">🎁</span>
-                    </div>
-
-                    <div class="product-info">
-
-                        <span class="product-tag">خدمات تلگرام</span>
-
-                        <h3>Telegram Gifts</h3>
-
-                        <p>
-                            خرید هدایا و گیفت‌های تلگرام
-                        </p>
-
-                        <div class="product-bottom">
-                            <span>استعلام قیمت</span>
-                            <a href="https://t.me/nima_001"
-                               class="order-link"
-                               target="_blank">
-                                سفارش ↗
-                            </a>
-                        </div>
-
-                    </div>
-
-                </article>
-
-
-                <!-- NFT Gifts -->
-                <article class="product-card">
-
-                    <div class="product-visual nft-visual">
-                        <span class="product-symbol">NFT</span>
-                    </div>
-
-                    <div class="product-info">
-
-                        <span class="product-tag">خدمات تلگرام</span>
-
-                        <h3>NFT Gifts</h3>
-
-                        <p>
-                            هدایا و گیفت‌های کلکسیونی
-                        </p>
-
-                        <div class="product-bottom">
-                            <span>استعلام قیمت</span>
-                            <a href="https://t.me/nima_001"
-                               class="order-link"
-                               target="_blank">
-                                سفارش ↗
-                            </a>
-                        </div>
-
-                    </div>
-
-                </article>
-
-
-                <!-- VPN -->
-                <article class="product-card">
-
                     <div class="product-visual vpn-visual">
                         <span class="product-symbol">VPN</span>
                     </div>
-
                     <div class="product-info">
-
-                        <span class="product-tag">شبکه و امنیت</span>
-
+                        <span class="product-tag">شبکه و اتصال</span>
                         <h3>Multi-Location VPN</h3>
-
-                        <p>
-                            سرور VPN با موقعیت‌های مختلف
-                        </p>
-
+                        <p>آشنایی با سرویس‌های چندلوکیشنی</p>
                         <div class="product-bottom">
                             <span>استعلام قیمت</span>
-                            <a href="https://t.me/nima_001"
-                               class="order-link"
-                               target="_blank">
-                                سفارش ↗
-                            </a>
+                            <a href="pages/vpn.html" class="order-link">مشاهده ↗</a>
                         </div>
-
                     </div>
-
                 </article>
 
             </div>
@@ -565,32 +576,28 @@
         <section class="advantages section">
 
             <div class="section-heading">
-
-                <span>چرا NGN845؟</span>
-
-                <h2>تجربه‌ای متفاوت در خرید دیجیتال</h2>
-
+                <span>تجربه NGN845</span>
+                <h2>چرا از ما خرید کنی؟</h2>
             </div>
-
 
             <div class="advantage-grid">
 
                 <div class="advantage">
                     <span>✦</span>
                     <h3>تنوع خدمات</h3>
-                    <p>دسترسی به خدمات مختلف در یک مجموعه</p>
+                    <p>دسترسی به دسته‌های مختلف خدمات دیجیتال</p>
                 </div>
 
                 <div class="advantage">
                     <span>◈</span>
                     <h3>استعلام آسان</h3>
-                    <p>دریافت قیمت و ثبت سفارش در تلگرام</p>
+                    <p>دریافت اطلاعات و قیمت از طریق تلگرام</p>
                 </div>
 
                 <div class="advantage">
                     <span>➤</span>
                     <h3>ارتباط مستقیم</h3>
-                    <p>ارتباط با پشتیبانی برای پیگیری سفارش</p>
+                    <p>ثبت و پیگیری سفارش با پشتیبانی تلگرام</p>
                 </div>
 
             </div>
@@ -598,22 +605,23 @@
         </section>
 
 
-        <!-- بنر ارتباط -->
-        <section class="contact-banner">
+        <!-- ارتباط با ما -->
+        <section class="contact-banner" id="contact">
 
             <span>NGN845 DIGITAL STORE</span>
 
             <h2>برای شروع آماده‌ای؟</h2>
 
             <p>
-                محصول مورد نظرت رو انتخاب کن و برای استعلام قیمت پیام بده.
+                برای دریافت قیمت، راهنمایی و ثبت سفارش
+                از طریق تلگرام با ما در ارتباط باش.
             </p>
 
             <a href="https://t.me/nima_001"
                target="_blank"
                rel="noopener"
                class="btn-primary">
-                ارتباط در تلگرام
+                ارتباط با پشتیبانی تلگرام
             </a>
 
         </section>
@@ -632,17 +640,12 @@
         <p>فروشگاه خدمات و محصولات دیجیتال NGN845</p>
 
         <div class="footer-links">
-
-            <a href="pages/products.html">محصولات</a>
-            <a href="pages/about.html">درباره ما</a>
-            <a href="pages/contact.html">تماس با ما</a>
-
-            <a href="https://t.me/nima_001"
-               target="_blank"
-               rel="noopener">
-                تلگرام
-            </a>
-
+            <a href="index.html">خانه</a>
+            <a href="pages/ai-accounts.html">هوش مصنوعی</a>
+            <a href="pages/telegram.html">خدمات تلگرام</a>
+            <a href="pages/vpn.html">VPN</a>
+            <a href="#contact">ارتباط با ما</a>
+            <a href="https://t.me/nima_001" target="_blank" rel="noopener">تلگرام</a>
         </div>
 
         <div class="copyright">
@@ -652,8 +655,22 @@
     </footer>
 
 
-    <!-- جاوااسکریپت -->
+    <!-- فایل جاوااسکریپت اصلی -->
     <script src="assets/js/script.js"></script>
+
+    <!-- عملکرد پنجره خوش‌آمدگویی -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const modal = document.getElementById("welcomeModal");
+            const closeButton = document.getElementById("closeWelcome");
+
+            if (modal && closeButton) {
+                closeButton.addEventListener("click", function () {
+                    modal.style.display = "none";
+                });
+            }
+        });
+    </script>
 
 </body>
 </html>
