@@ -1,115 +1,182 @@
 
+/* =========================
+   NGN845 - MAIN JAVASCRIPT
+========================= */
+
 document.addEventListener("DOMContentLoaded", function () {
 
-    const slider = document.querySelector("#heroSlider");
+    /* =========================
+       HERO SLIDER
+    ========================= */
 
-    if (slider) {
+    const slides = document.querySelectorAll(".slide");
+    const dots = document.querySelectorAll(".slider-dot");
 
-        const slides = [...slider.querySelectorAll(".slide")];
-        const dots = [...slider.querySelectorAll(".slider-dot")];
+    const nextButton = document.querySelector(".slider-next");
+    const prevButton = document.querySelector(".slider-prev");
 
-        const prev = slider.querySelector(".slider-prev");
-        const next = slider.querySelector(".slider-next");
+    let currentSlide = 0;
+    let sliderTimer;
 
-        let current = 0;
-        let timer = null;
+    function showSlide(index) {
+        if (!slides.length) return;
 
-        function showSlide(index) {
+        currentSlide = (index + slides.length) % slides.length;
 
-            current = (index + slides.length) % slides.length;
+        slides.forEach((slide, i) => {
+            slide.classList.toggle("active", i === currentSlide);
+        });
 
-            slides.forEach((slide, i) => {
-                slide.classList.toggle("active", i === current);
-            });
+        dots.forEach((dot, i) => {
+            dot.classList.toggle("active", i === currentSlide);
+        });
+    }
 
-            dots.forEach((dot, i) => {
-                dot.classList.toggle("active", i === current);
-            });
+    function nextSlide() {
+        showSlide(currentSlide + 1);
+    }
 
+    function previousSlide() {
+        showSlide(currentSlide - 1);
+    }
+
+    function startSlider() {
+        stopSlider();
+
+        if (slides.length > 1) {
+            sliderTimer = setInterval(nextSlide, 5000);
         }
+    }
 
-        function startAutoPlay() {
-
-            clearInterval(timer);
-
-            timer = setInterval(function () {
-                showSlide(current + 1);
-            }, 5000);
-
+    function stopSlider() {
+        if (sliderTimer) {
+            clearInterval(sliderTimer);
         }
+    }
 
-        next.addEventListener("click", function () {
-            showSlide(current + 1);
-            startAutoPlay();
-        });
-
-        prev.addEventListener("click", function () {
-            showSlide(current - 1);
-            startAutoPlay();
-        });
-
-        dots.forEach((dot, index) => {
-
-            dot.addEventListener("click", function () {
-                showSlide(index);
-                startAutoPlay();
-            });
-
-        });
-
-        slider.addEventListener("mouseenter", function () {
-            clearInterval(timer);
-        });
-
-        slider.addEventListener("mouseleave", startAutoPlay);
-
-        // تعویض اسلاید با لمس گوشی
-        let touchStartX = 0;
-
-        slider.addEventListener("touchstart", function (event) {
-            touchStartX = event.changedTouches[0].screenX;
-        }, { passive: true });
-
-        slider.addEventListener("touchend", function (event) {
-
-            const touchEndX = event.changedTouches[0].screenX;
-            const distance = touchEndX - touchStartX;
-
-            if (Math.abs(distance) > 50) {
-
-                if (distance < 0) {
-                    showSlide(current + 1);
-                } else {
-                    showSlide(current - 1);
-                }
-
-                startAutoPlay();
-            }
-
-        }, { passive: true });
+    if (slides.length > 0) {
 
         showSlide(0);
-        startAutoPlay();
+        startSlider();
 
+        if (nextButton) {
+            nextButton.addEventListener("click", function () {
+                nextSlide();
+                startSlider();
+            });
+        }
+
+        if (prevButton) {
+            prevButton.addEventListener("click", function () {
+                previousSlide();
+                startSlider();
+            });
+        }
+
+        dots.forEach((dot, index) => {
+            dot.addEventListener("click", function () {
+                showSlide(index);
+                startSlider();
+            });
+        });
+
+        const slider = document.querySelector(".hero.slider");
+
+        if (slider) {
+            slider.addEventListener("mouseenter", stopSlider);
+            slider.addEventListener("mouseleave", startSlider);
+        }
     }
 
 
-    // سفارش اختصاصی هر محصول در تلگرام
-    document.querySelectorAll(".product-card").forEach(card => {
+    /* =========================
+       TELEGRAM READY MESSAGES
+    ========================= */
 
-        const title = card.querySelector("h3")?.textContent.trim();
-        const button = card.querySelector(".product-bottom a");
+    const TELEGRAM_USERNAME = "nima_001";
 
-        if (!title || !button) return;
+    function sendTelegramMessage(message) {
 
-        const message =
-            `سلام، برای خرید ${title} از فروشگاه NGN845 استعلام قیمت می‌خواستم.`;
+        if (!message || !message.trim()) {
+            return;
+        }
 
-        button.href =
-            "https://t.me/nima_001?text=" + encodeURIComponent(message);
+        const telegramURL =
+            "https://t.me/" +
+            TELEGRAM_USERNAME +
+            "?text=" +
+            encodeURIComponent(message);
 
-        button.target = "_blank";
-        button.rel = "noopener noreferrer";
+        window.open(telegramURL, "_blank", "noopener");
+    }
+
+    // این تابع برای استفاده در صفحه‌های مختلف سایت آماده است.
+    window.NGN845 = {
+
+        sendMessage: sendTelegramMessage,
+
+        messages: {
+
+            artificialIntelligence:
+                "سلام، برای خرید اکانت هوش مصنوعی راهنمایی و استعلام قیمت می‌خواستم.",
+
+            telegram:
+                "سلام، برای خرید خدمات تلگرام مثل Premium، Stars یا Gifts راهنمایی می‌خواستم.",
+
+            vpn:
+                "سلام، برای خرید VPN و اطلاع از لوکیشن‌ها و قیمت‌ها راهنمایی می‌خواستم.",
+
+            music:
+                "سلام، برای خرید Spotify Premium یا YouTube Premium استعلام قیمت می‌خواستم."
+
+        }
+
+    };
+
+
+    /* =========================
+       PRODUCT CONTACT BUTTONS
+    ========================= */
+
+    document.addEventListener("click", function (event) {
+
+        const button = event.target.closest("[data-telegram-message]");
+
+        if (!button) return;
+
+        event.preventDefault();
+
+        const message = button.getAttribute("data-telegram-message");
+
+        sendTelegramMessage(message);
+
+    });
+
+
+    /* =========================
+       SMOOTH SCROLL
+    ========================= */
+
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+
+        link.addEventListener("click", function (event) {
+
+            const targetID = this.getAttribute("href");
+
+            if (!targetID || targetID === "#") return;
+
+            const target = document.querySelector(targetID);
+
+            if (target) {
+                event.preventDefault();
+
+                target.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+            }
+
+        });
 
     });
 
