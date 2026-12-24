@@ -1,24 +1,115 @@
 
-
 document.addEventListener("DOMContentLoaded", function () {
 
-    const productCards = document.querySelectorAll(".product-card");
+    const slider = document.querySelector("#heroSlider");
 
-    productCards.forEach(function (card) {
+    if (slider) {
 
-        const productName = card.querySelector("h3")?.textContent.trim();
-        const orderButton = card.querySelector(".product-bottom a");
+        const slides = [...slider.querySelectorAll(".slide")];
+        const dots = [...slider.querySelectorAll(".slider-dot")];
 
-        if (!productName || !orderButton) return;
+        const prev = slider.querySelector(".slider-prev");
+        const next = slider.querySelector(".slider-next");
+
+        let current = 0;
+        let timer = null;
+
+        function showSlide(index) {
+
+            current = (index + slides.length) % slides.length;
+
+            slides.forEach((slide, i) => {
+                slide.classList.toggle("active", i === current);
+            });
+
+            dots.forEach((dot, i) => {
+                dot.classList.toggle("active", i === current);
+            });
+
+        }
+
+        function startAutoPlay() {
+
+            clearInterval(timer);
+
+            timer = setInterval(function () {
+                showSlide(current + 1);
+            }, 5000);
+
+        }
+
+        next.addEventListener("click", function () {
+            showSlide(current + 1);
+            startAutoPlay();
+        });
+
+        prev.addEventListener("click", function () {
+            showSlide(current - 1);
+            startAutoPlay();
+        });
+
+        dots.forEach((dot, index) => {
+
+            dot.addEventListener("click", function () {
+                showSlide(index);
+                startAutoPlay();
+            });
+
+        });
+
+        slider.addEventListener("mouseenter", function () {
+            clearInterval(timer);
+        });
+
+        slider.addEventListener("mouseleave", startAutoPlay);
+
+        // تعویض اسلاید با لمس گوشی
+        let touchStartX = 0;
+
+        slider.addEventListener("touchstart", function (event) {
+            touchStartX = event.changedTouches[0].screenX;
+        }, { passive: true });
+
+        slider.addEventListener("touchend", function (event) {
+
+            const touchEndX = event.changedTouches[0].screenX;
+            const distance = touchEndX - touchStartX;
+
+            if (Math.abs(distance) > 50) {
+
+                if (distance < 0) {
+                    showSlide(current + 1);
+                } else {
+                    showSlide(current - 1);
+                }
+
+                startAutoPlay();
+            }
+
+        }, { passive: true });
+
+        showSlide(0);
+        startAutoPlay();
+
+    }
+
+
+    // سفارش اختصاصی هر محصول در تلگرام
+    document.querySelectorAll(".product-card").forEach(card => {
+
+        const title = card.querySelector("h3")?.textContent.trim();
+        const button = card.querySelector(".product-bottom a");
+
+        if (!title || !button) return;
 
         const message =
-            `سلام، برای خرید محصول ${productName} از فروشگاه NGN845 راهنمایی و استعلام قیمت می‌خواستم.`;
+            `سلام، برای خرید ${title} از فروشگاه NGN845 استعلام قیمت می‌خواستم.`;
 
-        orderButton.href =
+        button.href =
             "https://t.me/nima_001?text=" + encodeURIComponent(message);
 
-        orderButton.target = "_blank";
-        orderButton.rel = "noopener noreferrer";
+        button.target = "_blank";
+        button.rel = "noopener noreferrer";
 
     });
 
