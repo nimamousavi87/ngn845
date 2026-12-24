@@ -748,3 +748,226 @@ img {
     }
 
 }
+
+
+/* =========================
+   NGN845 HERO SLIDER
+========================= */
+
+.hero.slider {
+    display: block;
+    position: relative;
+    min-height: 540px;
+    padding: 65px 8% 85px;
+    overflow: hidden;
+}
+
+.slides {
+    position: relative;
+    min-height: 410px;
+}
+
+.slide {
+    direction: ltr;
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 35px;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateX(25px);
+
+    transition:
+        opacity .65s ease,
+        transform .65s ease,
+        visibility .65s;
+}
+
+.slide.active {
+    position: relative;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(0);
+}
+
+.slide-content {
+    direction: rtl;
+    text-align: right;
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.slide-content h1 {
+    font-size: clamp(36px, 4.5vw, 60px);
+    line-height: 1.5;
+    font-weight: 900;
+    margin: 15px 0;
+}
+
+.slide-content h1 span {
+    background: linear-gradient(90deg,#d1adff,#8b4bff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.slide-content p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2.2;
+    margin-bottom: 25px;
+}
+
+.slide-art {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.slide-art img {
+    display: block;
+    width: 100%;
+    max-width: 570px;
+    aspect-ratio: 5 / 4;
+    object-fit: contain;
+    border-radius: 22px;
+    filter: drop-shadow(0 15px 35px #7138ff45);
+}
+
+/* فلش‌ها */
+
+.slider-arrow {
+    position: absolute;
+    z-index: 10;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    color: white;
+    background: #17132b;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+.slider-arrow:hover {
+    background: var(--purple);
+}
+
+.slider-prev {
+    right: 18px;
+}
+
+.slider-next {
+    left: 18px;
+}
+
+/* نقطه‌ها */
+
+.slider-dots {
+    position: absolute;
+    z-index: 10;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+}
+
+.slider-dot {
+    width: 10px;
+    height: 10px;
+    border: 0;
+    border-radius: 20px;
+    background: #77708f;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.slider-dot.active {
+    width: 28px;
+    background: var(--purple);
+}
+
+/* موبایل و تبلت */
+
+@media(max-width:750px) {
+
+    .hero.slider {
+        min-height: auto;
+        padding: 45px 6% 80px;
+    }
+
+    .slides {
+        min-height: 0;
+    }
+
+    .slide {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        text-align: center;
+    }
+
+    .slide-content {
+        grid-column: 1;
+        grid-row: 1;
+        text-align: center;
+    }
+
+    .slide-content h1 {
+        font-size: clamp(32px, 8vw, 45px);
+    }
+
+    .slide-content p {
+        font-size: 12px;
+    }
+
+    .slide-content .hero-buttons {
+        justify-content: center;
+    }
+
+    .slide-art {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .slide-art img {
+        max-width: 360px;
+    }
+
+    .slider-arrow {
+        top: auto;
+        bottom: 18px;
+        width: 34px;
+        height: 34px;
+        font-size: 22px;
+    }
+
+    .slider-prev {
+        right: 8px;
+    }
+
+    .slider-next {
+        left: 8px;
+    }
+
+    .slider-dots {
+        bottom: 30px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    .slide {
+        transition: none;
+    }
+}
+
