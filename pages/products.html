@@ -1,1 +1,257 @@
 
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090713">
+  <meta name="description" content="مشاهده محصولات و خدمات دیجیتال NGN845">
+  <title>محصولات | NGN845</title>
+
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: #090713;
+      color: #fff;
+      font-family: Tahoma, Arial, sans-serif;
+      line-height: 1.8;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1160px, 92%); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(9,7,19,.94);
+      border-bottom: 1px solid #29223c;
+      backdrop-filter: blur(15px);
+    }
+    .nav {
+      min-height: 75px; display: flex;
+      align-items: center; justify-content: space-between;
+      gap: 18px;
+    }
+    .logo { font-size: 25px; font-weight: 900; }
+    .logo span { color: #a78bfa; }
+    .nav-links { display: flex; gap: 22px; flex-wrap: wrap; }
+    .nav-links a { color: #c9c2d8; font-size: 14px; }
+    .nav-links a:hover { color: #b69aff; }
+    .contact {
+      background: linear-gradient(120deg,#7650e8,#a855f7);
+      padding: 10px 18px; border-radius: 12px;
+      font-size: 13px; font-weight: bold;
+    }
+    .intro { text-align: center; padding: 65px 0 35px; }
+    .eyebrow { color: #ad91ff; font-size: 13px; }
+    h1 { font-size: clamp(30px,5vw,48px); margin: 10px 0; }
+    .intro p { color: #aaa2ba; margin: 0; }
+    .filters {
+      display: flex; justify-content: center;
+      gap: 10px; flex-wrap: wrap; margin: 25px 0 55px;
+    }
+    .filters a {
+      border: 1px solid #39304d; color: #ddd5ed;
+      padding: 9px 16px; border-radius: 30px;
+      font-size: 13px; background: #151122;
+    }
+    .filters a:hover {
+      background: #7549d8; border-color: #9c78f5;
+    }
+    .group { margin: 0 0 65px; scroll-margin-top: 100px; }
+    .group-title {
+      display: flex; align-items: center;
+      justify-content: space-between; gap: 12px;
+      margin-bottom: 22px; border-bottom: 1px solid #302740;
+      padding-bottom: 13px;
+    }
+    .group-title h2 { margin: 0; font-size: 23px; }
+    .group-title span { color: #a78bfa; font-size: 12px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3,minmax(0,1fr));
+      gap: 17px;
+    }
+    .card {
+      min-width: 0; overflow: hidden;
+      background: linear-gradient(145deg,#191329,#100d1c);
+      border: 1px solid #302641;
+      border-radius: 18px; padding: 20px;
+      transition: .25s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: #8864df;
+      box-shadow: 0 15px 35px #0005;
+    }
+    .visual {
+      height: 95px; border-radius: 13px;
+      display: grid; place-items: center;
+      margin-bottom: 15px;
+      background: radial-gradient(circle at 50% 20%,#7450b8,#24173d 65%,#171126);
+      color: #fff; font-size: 25px; font-weight: 900;
+      letter-spacing: 1px;
+    }
+    .card:nth-child(3n+2) .visual {
+      background: radial-gradient(circle at 50% 20%,#256a91,#14243e 70%);
+    }
+    .card:nth-child(3n) .visual {
+      background: radial-gradient(circle at 50% 20%,#9a5c9e,#351b45 70%);
+    }
+    .tag { color: #b69aff; font-size: 11px; }
+    .card h3 { font-size: 17px; margin: 5px 0; }
+    .card p { color: #a9a1b7; font-size: 12px; min-height: 42px; margin: 5px 0 17px; }
+    .card-bottom {
+      display: flex; align-items: center;
+      justify-content: space-between; gap: 8px;
+      border-top: 1px solid #302740; padding-top: 13px;
+    }
+    .price { color: #c4b8dc; font-size: 11px; }
+    .order {
+      background: #754bd5; border-radius: 9px;
+      padding: 8px 13px; font-size: 12px;
+      font-weight: bold; white-space: nowrap;
+    }
+    .order:hover { background: #9369f0; }
+    footer {
+      text-align: center; border-top: 1px solid #302740;
+      padding: 28px 15px; color: #9d95ad; font-size: 12px;
+    }
+    @media(max-width:850px) {
+      .grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .nav-links { gap: 12px; }
+    }
+    @media(max-width:560px) {
+      .nav { padding: 13px 0; flex-wrap: wrap; }
+      .nav-links { order: 3; width: 100%; justify-content: center; }
+      .nav-links a { font-size: 12px; }
+      .contact { font-size: 11px; padding: 8px 12px; }
+      .intro { padding: 42px 0 20px; }
+      .filters { margin: 20px 0 38px; }
+      .filters a { padding: 8px 12px; font-size: 11px; }
+      .grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+      .card { padding: 12px; border-radius: 14px; }
+      .visual { height: 75px; font-size: 20px; }
+      .card h3 { font-size: 14px; }
+      .card p { font-size: 11px; min-height: 48px; }
+      .order { padding: 7px 9px; font-size: 10px; }
+      .price { font-size: 10px; }
+      .group-title h2 { font-size: 19px; }
+    }
+    @media(max-width:350px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="container nav">
+    <a class="logo" href="../index.html">NGN<span>845</span></a>
+    <nav class="nav-links">
+      <a href="../index.html">خانه</a>
+      <a href="#music">موسیقی</a>
+      <a href="#ai">هوش مصنوعی</a>
+      <a href="#telegram">تلگرام</a>
+      <a href="#vpn">VPN</a>
+    </nav>
+    <a class="contact" href="https://t.me/nima_001" target="_blank" rel="noopener">پشتیبانی تلگرام</a>
+  </div>
+</header>
+
+<main class="container">
+  <section class="intro">
+    <span class="eyebrow">NGN845 DIGITAL STORE</span>
+    <h1>محصولات و خدمات دیجیتال</h1>
+    <p>سرویس مورد نظرت را انتخاب کن و برای استعلام قیمت پیام بده.</p>
+  </section>
+
+  <nav class="filters">
+    <a href="#music">موسیقی</a>
+    <a href="#ai">هوش مصنوعی</a>
+    <a href="#telegram">خدمات تلگرام</a>
+    <a href="#vpn">خرید VPN</a>
+  </nav>
+
+  <section class="group" id="music">
+    <div class="group-title">
+      <h2>موسیقی و سرگرمی</h2><span>Music Services</span>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div class="visual">SPOTIFY</div>
+        <span class="tag">موسیقی</span>
+        <h3>Spotify Premium</h3>
+        <p>اشتراک پریمیوم اسپاتیفای</p>
+        <div class="card-bottom"><span class="price">استعلام قیمت</span><a class="order" href="https://t.me/nima_001?text=سلام،%20قیمت%20Spotify%20Premium%20را%20می‌خواهم" target="_blank">سفارش ↗</a></div>
+      </article>
+      <article class="card">
+        <div class="visual">YOUTUBE</div>
+        <span class="tag">موسیقی و ویدئو</span>
+        <h3>YouTube Premium</h3>
+        <p>اشتراک یوتیوب پریمیوم</p>
+        <div class="card-bottom"><span class="price">استعلام قیمت</span><a class="order" href="https://t.me/nima_001?text=سلام،%20قیمت%20YouTube%20Premium%20را%20می‌خواهم" target="_blank">سفارش ↗</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="group" id="ai">
+    <div class="group-title">
+      <h2>اکانت‌های هوش مصنوعی</h2><span>AI Accounts</span>
+    </div>
+    <div class="grid">
+      <article class="card"><div class="visual">GPT</div><span class="tag">هوش مصنوعی</span><h3>ChatGPT</h3><p>اکانت و دسترسی ChatGPT</p><div class="card-bottom"><span class="price">استعلام قیمت</span><a class="order" href="https://t.me/nima_001?text=سلام،%20قیمت%20ChatGPT%20را%20می‌خواهم" target="_blank">سفارش ↗</a></div></article>
+      <article class="card"><div class="visual">GEMINI</div><span class="tag">هوش مصنوعی</span><h3>Gemini</h3><p>اکانت و سرویس Gemini</p><div class="card-bottom"><span class="price">استعلام قیمت</span><a class="order" href="https://t.me/nima_001?text=سلام،%20قیمت%20Gemini%20را%20می‌خواهم" target="_blank">سفارش ↗</a></div></article>
+      <article class="card"><div class="visual">GROK</div><span class="tag">هوش مصنوعی</span><h3>Grok</h3><p>دسترسی به هوش مصنوعی Grok</p><div class="card-bottom"><span class="price">استعلام قیمت</span><a class="order" href="https://t.me/nima_001?text=سلام،%20قیمت%20Grok%20را%20می‌خواهم" target="_blank">سفارش ↗</a></div></article>
+      <article class="card"><div class="visual">KLING</div><span class="tag">ساخت ویدئو با AI</span><h3>Kling AI</h3><p>ابزار هوش مصنوعی تولید ویدئو</p><div class="card-bottom"><span class="price">استعلام قیمت</span><a class="order" href="https://t.me/nima_001?text=سلام،%20قیمت%20Kling%20AI%20را%20می‌خواهم" target="_blank">سفارش ↗</a></div></article>
+      <article class="card"><div class="visual">CLAUDE</div><span class="tag">هوش مصنوعی</span><h3>Claude AI</h3><p>اکانت و سرویس Claude AI</p><div class="card-bottom"><span class="price">استعلام قیمت</span><a class="order" href="https://t.me/nima_001?text=سلام،%20قیمت%20Claude%20AI%20را%20می‌خواهم" target="_blank">سفارش ↗</a></div></article>
+      <article class="card"><div class="visual">CURSOR</div><span class="tag">برنامه‌نویسی</span><h3>Cursor</h3><p>ابزار کدنویسی هوشمند Cursor</p><div class="card-bottom"><span class="price">استعلام قیمت</span><a class="order" href="https://t.me/nima_001?text=سلام،%20قیمت%20Cursor%20را%20می‌خواهم" target="_blank">سفارش ↗</a></div></article>
+      <article class="card"><div class="visual">SUNO</div><span class="tag">تولید موسیقی</span><h3>Suno</h3><p>ساخت موسیقی با هوش مصنوعی</p><div class="card-bottom"><span class="price">استعلام قیمت</span><a class="order" href="https://t.me/nima_001?text=سلام،%20قیمت%20Suno%20را%20می‌خواهم" target="_blank">سفارش ↗</a></div></article>
+      <article class="card"><div class="visual">P</div><span class="tag">جست‌وجوی هوشمند</span><h3>Perplexity</h3><p>جست‌وجو و پاسخ‌گویی هوشمند</p><div class="card-bottom"><span class="price">استعلام قیمت</span><a class="order" href="https://t.me/nima_001?text=سلام،%20قیمت%20Perplexity%20را%20می‌خواهم" target="_blank">سفارش ↗</a></div></article>
+      <article class="card"><div class="visual">HIGGSFIELD</div><span class="tag">تولید ویدئو</span><h3>Higgsfield</h3><p>ابزار تولید محتوای تصویری و ویدئویی</p><div class="card-bottom"><span class="price">استعلام قیمت</span><a class="order" href="https://t.me/nima_001?text=سلام،%20قیمت%20Higgsfield%20را%20می‌خواهم" target="_blank">سفارش ↗</a></div></article>
+      <article class="card"><div class="visual">11 LABS</div><span class="tag">صدا و گویندگی</span><h3>ElevenLabs</h3><p>تولید صدا و تبدیل متن به گفتار</p><div class="card-bottom"><span class="price">استعلام قیمت</span><a class="order" href="https://t.me/nima_001?text=سلام،%20قیمت%20ElevenLabs%20را%20می‌خواهم" target="_blank">سفارش ↗</a></div></article>
+      <article class="card"><div class="visual">KREA</div><span class="tag">طراحی و تصویر</span><h3>Krea AI</h3><p>ابزارهای خلاقانه تولید تصویر</p><div class="card-bottom"><span class="price">استعلام قیمت</span><a class="order" href="https://t.me/nima_001?text=سلام،%20قیمت%20Krea%20AI%20را%20می‌خواهم" target="_blank">سفارش ↗</a></div></article>
+      <article class="card"><div class="visual">RUNWAY</div><span class="tag">تولید ویدئو</span><h3>Runway</h3><p>ابزار هوش مصنوعی ویدئو و تصویر</p><div class="card-bottom"><span class="price">استعلام قیمت</span><a class="order" href="https://t.me/nima_001?text=سلام،%20قیمت%20Runway%20را%20می‌خواهم" target="_blank">سفارش ↗</a></div></article>
+      <article class="card"><div class="visual">MJ</div><span class="tag">تولید تصویر</span><h3>Midjourney</h3><p>ساخت تصاویر با هوش مصنوعی</p><div class="card-bottom"><span class="price">استعلام قیمت</span><a class="order" href="https://t.me/nima_001?text=سلام،%20قیمت%20Midjourney%20را%20می‌خواهم" target="_blank">سفارش ↗</a></div></article>
+      <article class="card"><div class="visual">SEEDANCE</div><span class="tag">تولید ویدئو</span><h3>Seedance</h3><p>تولید ویدئو با هوش مصنوعی</p><div class="card-bottom"><span class="price">استعلام قیمت</span><a class="order" href="https://t.me/nima_001?text=سلام،%20قیمت%20Seedance%20را%20می‌خواهم" target="_blank">سفارش ↗</a></div></article>
+      <article class="card"><div class="visual">CAPTIONS</div><span class="tag">تولید محتوا</span><h3>Captions</h3><p>ابزار ساخت و ویرایش ویدئو</p><div class="card-bottom"><span class="price">استعلام قیمت</span><a class="order" href="https://t.me/nima_001?text=سلام،%20قیمت%20Captions%20را%20می‌خواهم" target="_blank">سفارش ↗</a></div></article>
+    </div>
+  </section>
+
+  <section class="group" id="telegram">
+    <div class="group-title">
+      <h2>خدمات تلگرام</h2><span>Telegram Services</span>
+    </div>
+    <div class="grid">
+      <article class="card"><div class="visual">PREMIUM</div><span class="tag">تلگرام</span><h3>Telegram Premium</h3><p>خرید اشتراک تلگرام پریمیوم</p><div class="card-bottom"><span class="price">استعلام قیمت</span><a class="order" href="https://t.me/nima_001?text=سلام،%20قیمت%20Telegram%20Premium%20را%20می‌خواهم" target="_blank">سفارش ↗</a></div></article>
+      <article class="card"><div class="visual">GIFTS</div><span class="tag">تلگرام</span><h3>Telegram Gifts</h3><p>خرید و ارسال گیفت تلگرام</p><div class="card-bottom"><span class="price">استعلام قیمت</span><a class="order" href="https://t.me/nima_001?text=سلام،%20قیمت%20Telegram%20Gifts%20را%20می‌خواهم" target="_blank">سفارش ↗</a></div></article>
+      <article class="card"><div class="visual">WALLET</div><span class="tag">کیف پول تلگرام</span><h3>فعال‌سازی Wallet</h3><p>خدمات فعال‌سازی و راه‌اندازی ولت</p><div class="card-bottom"><span class="price">استعلام قیمت</span><a class="order" href="https://t.me/nima_001?text=سلام،%20برای%20فعال‌سازی%20Wallet%20راهنمایی%20می‌خواهم" target="_blank">سفارش ↗</a></div></article>
+      <article class="card"><div class="visual">NFT</div><span class="tag">کلکسیونی</span><h3>NFT Gifts</h3><p>خدمات گیفت‌های کلکسیونی NFT</p><div class="card-bottom"><span class="price">استعلام قیمت</span><a class="order" href="https://t.me/nima_001?text=سلام،%20قیمت%20NFT%20Gifts%20را%20می‌خواهم" target="_blank">سفارش ↗</a></div></article>
+      <article class="card"><div class="visual">STARS</div><span class="tag">تلگرام</span><h3>Telegram Stars</h3><p>خرید استارز تلگرام</p><div class="card-bottom"><span class="price">استعلام قیمت</span><a class="order" href="https://t.me/nima_001?text=سلام،%20قیمت%20Telegram%20Stars%20را%20می‌خواهم" target="_blank">سفارش ↗</a></div></article>
+      <article class="card"><div class="visual">MORE</div><span class="tag">خدمات تلگرام</span><h3>سایر خدمات تلگرام</h3><p>برای درخواست خدمات دیگر تلگرام پیام بده</p><div class="card-bottom"><span class="price">استعلام قیمت</span><a class="order" href="https://t.me/nima_001?text=سلام،%20برای%20سایر%20خدمات%20تلگرام%20پیام%20می‌دهم" target="_blank">سفارش ↗</a></div></article>
+    </div>
+  </section>
+
+  <section class="group" id="vpn">
+    <div class="group-title">
+      <h2>خرید VPN</h2><span>VPN Services</span>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div class="visual">VPN</div>
+        <span class="tag">شبکه و امنیت</span>
+        <h3>Multi-Location VPN</h3>
+        <p>سرویس VPN با موقعیت‌های مختلف</p>
+        <div class="card-bottom"><span class="price">استعلام قیمت</span><a class="order" href="https://t.me/nima_001?text=سلام،%20برای%20خرید%20VPN%20چندموقعیتی%20پیام%20می‌دهم" target="_blank">سفارش ↗</a></div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <a class="logo" href="../index.html">NGN<span style="color:#a78bfa">845</span></a>
+  <p>فروشگاه محصولات و خدمات دیجیتال NGN845</p>
+  <p>© تمامی حقوق برای NGN845 محفوظ است.</p>
+</footer>
+</body>
+</html>
