@@ -1,16 +1,15 @@
 
-
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
 
 :root {
-    --bg: #090b16;
-    --surface: #111528;
-    --surface-light: #171d35;
-    --purple: #985cff;
-    --purple-light: #b58aff;
-    --text: #f6f5ff;
-    --muted: #a1a5ba;
-    --border: rgba(255,255,255,.08);
+    --bg: #090713;
+    --surface: #111126;
+    --surface-light: #1b1938;
+    --purple: #9255ff;
+    --purple-light: #c29aff;
+    --text: #f7f4ff;
+    --muted: #aaa5c0;
+    --border: rgba(255,255,255,.09);
 }
 
 * {
@@ -25,9 +24,12 @@ html {
 
 body {
     font-family: 'Vazirmatn', sans-serif;
-    background: var(--bg);
+    background:
+        radial-gradient(ellipse at 50% 0%, #28104435, transparent 40%),
+        var(--bg);
     color: var(--text);
     line-height: 1.8;
+    overflow-x: hidden;
 }
 
 a {
@@ -35,8 +37,15 @@ a {
     color: inherit;
 }
 
+img {
+    max-width: 100%;
+}
+
+
+/* نوار بالایی */
+
 .topbar {
-    background: #0d1020;
+    background: #0e0b1b;
     border-bottom: 1px solid var(--border);
     padding: 9px 6%;
     display: flex;
@@ -45,6 +54,9 @@ a {
     font-size: 12px;
 }
 
+
+/* هدر */
+
 .header {
     min-height: 82px;
     padding: 15px 6%;
@@ -52,7 +64,7 @@ a {
     align-items: center;
     justify-content: space-between;
     gap: 25px;
-    background: rgba(9,11,22,.88);
+    background: rgba(9,7,19,.92);
     border-bottom: 1px solid var(--border);
     position: sticky;
     top: 0;
@@ -67,17 +79,19 @@ a {
     font-size: 23px;
     font-weight: 900;
     letter-spacing: -1px;
+    white-space: nowrap;
 }
 
 .logo-icon {
-    width: 40px;
-    height: 40px;
+    width: 42px;
+    height: 42px;
     display: grid;
     place-items: center;
     border-radius: 13px;
-    background: linear-gradient(135deg,#a96cff,#6334d8);
-    box-shadow: 0 0 25px #9255ff55;
+    background: linear-gradient(135deg,#b16cff,#6334d8);
+    box-shadow: 0 0 25px #9255ff65;
     color: white;
+    font-size: 24px;
 }
 
 .purple {
@@ -86,14 +100,15 @@ a {
 
 .nav {
     display: flex;
-    gap: 25px;
+    gap: 24px;
     align-items: center;
 }
 
 .nav a {
-    color: #c5c7d5;
+    color: #c5c1d6;
     font-size: 13px;
     transition: .25s;
+    white-space: nowrap;
 }
 
 .nav a:hover {
@@ -111,42 +126,53 @@ a {
     justify-content: center;
     align-items: center;
     transition: .25s;
+    white-space: nowrap;
 }
 
 .header-btn,
 .btn-primary {
-    background: linear-gradient(120deg,#a56aff,#7040df);
+    background: linear-gradient(120deg,#b06aff,#7136df);
     color: white;
-    box-shadow: 0 8px 25px #854bff35;
+    box-shadow: 0 8px 25px #854bff40;
 }
 
 .header-btn:hover,
 .btn-primary:hover {
     transform: translateY(-3px);
-    box-shadow: 0 12px 35px #854bff65;
+    box-shadow: 0 12px 35px #854bff70;
 }
 
 .btn-secondary {
     border: 1px solid var(--border);
     background: #ffffff08;
+    color: white;
 }
 
 .btn-secondary:hover {
     background: #ffffff14;
+    border-color: var(--purple);
 }
+
+
+/* بنر اصلی */
 
 .hero {
     min-height: 570px;
-    padding: 90px 9%;
+    padding: 75px 8%;
     display: grid;
-    grid-template-columns: 1.1fr .9fr;
+    grid-template-columns: 1.05fr .95fr;
     align-items: center;
-    gap: 60px;
+    gap: 45px;
     overflow: hidden;
     position: relative;
     background:
-        radial-gradient(ellipse at 80% 45%,#6435b52c,transparent 40%),
-        radial-gradient(ellipse at 10% 10%,#293c8c22,transparent 40%);
+        radial-gradient(ellipse at 15% 45%,#7235d82a,transparent 45%),
+        radial-gradient(ellipse at 85% 20%,#4425a02b,transparent 45%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
 }
 
 .hero-label,
@@ -167,7 +193,7 @@ a {
 }
 
 .hero h1 span {
-    background: linear-gradient(90deg,#c6a2ff,#8b55ff);
+    background: linear-gradient(90deg,#d1adff,#8b4bff);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -190,87 +216,37 @@ a {
 .hero-features {
     display: flex;
     gap: 22px;
-    margin-top: 40px;
-    color: #b6b8cb;
+    margin-top: 35px;
+    color: #c2bdd5;
     font-size: 11px;
     flex-wrap: wrap;
 }
 
 .hero-art {
-    min-height: 350px;
-    display: grid;
-    place-items: center;
-    position: relative;
-    perspective: 1000px;
-}
-
-.glow {
-    width: 260px;
-    height: 260px;
-    position: absolute;
-    border-radius: 50%;
-    background: #8e4dff;
-    filter: blur(100px);
-    opacity: .35;
-}
-
-.hero-card {
-    width: 280px;
-    height: 340px;
-    border-radius: 28px;
+    min-width: 0;
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    position: absolute;
+    position: relative;
 }
 
-.card-back {
-    background: linear-gradient(135deg,#6540b8,#25174d);
-    border: 1px solid #ffffff20;
-    transform: rotate(12deg) translate(25px,5px);
-    opacity: .7;
-    font-size: 35px;
-    font-weight: 900;
+.hero-image {
+    display: block;
+    width: 100%;
+    max-width: 620px;
+    height: auto;
+    object-fit: contain;
+    border-radius: 24px;
+    filter: drop-shadow(0 15px 35px #7138ff45);
+    transition: transform .4s ease;
 }
 
-.card-front {
-    background: linear-gradient(145deg,#1d2544,#101326 75%);
-    border: 1px solid #a879ff65;
-    box-shadow: 0 25px 80px #0009, inset 0 0 35px #995cff18;
-    transform: rotate(-7deg);
+.hero-image:hover {
+    transform: scale(1.025);
 }
 
-.card-orb {
-    width: 95px;
-    height: 95px;
-    display: grid;
-    place-items: center;
-    border-radius: 28px;
-    background: linear-gradient(135deg,#b58aff,#6534d7);
-    box-shadow: 0 0 50px #995cff70;
-    font-size: 55px;
-    font-weight: 900;
-}
 
-.card-front h2 {
-    margin-top: 22px;
-    font-size: 30px;
-}
-
-.card-front p,
-.card-front > span {
-    color: var(--muted);
-    font-size: 10px;
-    letter-spacing: 2px;
-}
-
-.card-line {
-    width: 75%;
-    height: 1px;
-    background: #ffffff20;
-    margin: 22px 0;
-}
+/* بخش های عمومی */
 
 .section {
     padding: 85px 8%;
@@ -292,91 +268,131 @@ a {
     font-size: 13px;
 }
 
-.category-grid,
-.product-grid {
+
+/* دسته بندی ها */
+
+.category-grid {
     display: grid;
-    grid-template-columns: repeat(3,1fr);
+    grid-template-columns: repeat(3,minmax(0,1fr));
     gap: 22px;
 }
 
 .category-card {
-    background: linear-gradient(145deg,#171d35,#101426);
+    display: block;
+    background: linear-gradient(145deg,#19152e,#101326);
     border: 1px solid var(--border);
     border-radius: 20px;
-    padding: 30px;
+    padding: 15px;
     transition: .3s;
+    overflow: hidden;
 }
 
-.category-card:hover,
-.product-card:hover {
+.category-card:hover {
     transform: translateY(-7px);
     border-color: #995cff90;
-    box-shadow: 0 15px 40px #0005;
+    box-shadow: 0 15px 40px #0007;
 }
 
-.category-icon {
-    width: 55px;
-    height: 55px;
-    display: grid;
-    place-items: center;
-    background: #9255ff20;
-    border: 1px solid #9255ff50;
-    color: #bd9aff;
-    border-radius: 16px;
-    font-size: 25px;
-    margin-bottom: 20px;
+.category-image {
+    width: 100%;
+    height: 190px;
+    overflow: hidden;
+    border-radius: 14px;
+    margin-bottom: 18px;
+    background: #17152c;
+}
+
+.category-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .4s ease;
+}
+
+.category-card:hover .category-image img {
+    transform: scale(1.07);
 }
 
 .category-card h3 {
     font-size: 18px;
+    margin-bottom: 4px;
 }
 
-.category-card p,
-.category-link {
+.category-card p {
     color: var(--muted);
     font-size: 12px;
 }
 
 .category-link {
     display: block;
-    margin-top: 23px;
+    margin-top: 18px;
     color: var(--purple-light);
+    font-size: 12px;
+    font-weight: 700;
 }
 
+
+/* محصولات */
+
 .products {
-    background: #0c0f1e;
+    background:
+        radial-gradient(ellipse at 50% 0%,#51218b18,transparent 55%),
+        #0c0a18;
 }
 
 .product-grid {
-    grid-template-columns: repeat(4,1fr);
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 22px;
 }
 
 .product-card {
     overflow: hidden;
-    background: #13182c;
+    background: linear-gradient(145deg,#19162f,#111326);
     border: 1px solid var(--border);
     border-radius: 20px;
     transition: .3s;
+}
+
+.product-card:hover {
+    transform: translateY(-7px);
+    border-color: #995cff90;
+    box-shadow: 0 15px 40px #0007;
 }
 
 .product-visual {
     height: 175px;
     display: grid;
     place-items: center;
-    font-size: 55px;
-    font-weight: 900;
-    letter-spacing: -3px;
     position: relative;
     overflow: hidden;
+}
+
+.product-visual::before {
+    content: "";
+    position: absolute;
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    border: 1px solid #ffffff25;
 }
 
 .product-visual::after {
     content: "";
     position: absolute;
-    width: 180px;
-    height: 180px;
-    border: 1px solid #ffffff22;
+    width: 125px;
+    height: 125px;
     border-radius: 50%;
+    border: 1px solid #ffffff20;
+}
+
+.product-symbol {
+    position: relative;
+    z-index: 2;
+    font-size: 53px;
+    font-weight: 900;
+    text-shadow: 0 0 30px #ffffff55;
 }
 
 .ai-visual {
@@ -391,9 +407,20 @@ a {
     background: radial-gradient(circle at center,#216e9d,#14283e);
 }
 
+.stars-visual {
+    background: radial-gradient(circle at center,#806126,#30203c);
+}
+
+.gifts-visual {
+    background: radial-gradient(circle at center,#763a9c,#25143e);
+}
+
+.nft-visual {
+    background: radial-gradient(circle at center,#385b9c,#151d3c);
+}
+
 .vpn-visual {
     background: radial-gradient(circle at center,#276e6c,#142b35);
-    font-size: 43px;
 }
 
 .product-info {
@@ -403,7 +430,7 @@ a {
 .product-tag {
     font-size: 10px;
     color: var(--purple-light);
-    background: #9255ff18;
+    background: #9255ff20;
     padding: 5px 10px;
     border-radius: 20px;
 }
@@ -417,6 +444,7 @@ a {
     color: var(--muted);
     font-size: 11px;
     min-height: 45px;
+    line-height: 1.9;
 }
 
 .product-bottom {
@@ -426,6 +454,7 @@ a {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 8px;
     font-size: 11px;
 }
 
@@ -436,11 +465,15 @@ a {
 .product-bottom a {
     color: var(--purple-light);
     font-weight: 700;
+    white-space: nowrap;
 }
+
+
+/* مزایا */
 
 .advantage-grid {
     display: grid;
-    grid-template-columns: repeat(3,1fr);
+    grid-template-columns: repeat(3,minmax(0,1fr));
     gap: 25px;
 }
 
@@ -450,6 +483,12 @@ a {
     border: 1px solid var(--border);
     background: #ffffff05;
     border-radius: 20px;
+    transition: .3s;
+}
+
+.advantage:hover {
+    border-color: #9255ff80;
+    background: #9255ff0c;
 }
 
 .advantage > span {
@@ -466,6 +505,9 @@ a {
     font-size: 12px;
 }
 
+
+/* بنر ارتباط */
+
 .contact-banner {
     margin: 40px 8% 90px;
     padding: 65px 20px;
@@ -475,6 +517,7 @@ a {
     background:
         radial-gradient(ellipse at 50% 0%,#884cff38,transparent 65%),
         linear-gradient(135deg,#17152c,#111629);
+    box-shadow: 0 15px 60px #0005;
 }
 
 .contact-banner h2 {
@@ -488,10 +531,13 @@ a {
     margin-bottom: 25px;
 }
 
+
+/* فوتر */
+
 .footer {
     padding: 45px 8% 20px;
     text-align: center;
-    background: #070914;
+    background: #070610;
     border-top: 1px solid var(--border);
 }
 
@@ -511,6 +557,10 @@ a {
     color: #c4c5d1;
 }
 
+.footer-links a:hover {
+    color: var(--purple-light);
+}
+
 .copyright {
     border-top: 1px solid var(--border);
     padding-top: 20px;
@@ -518,9 +568,17 @@ a {
     font-size: 11px;
 }
 
-@media(max-width:1000px) {
+
+/* تبلت */
+
+@media(max-width:1050px) {
+
+    .header {
+        gap: 15px;
+    }
+
     .nav {
-        gap: 12px;
+        gap: 13px;
     }
 
     .nav a {
@@ -528,31 +586,58 @@ a {
     }
 
     .product-grid {
-        grid-template-columns: repeat(2,1fr);
+        grid-template-columns: repeat(2,minmax(0,1fr));
     }
+
+    .hero {
+        padding: 65px 6%;
+        gap: 25px;
+    }
+
 }
 
+
+/* موبایل */
+
 @media(max-width:750px) {
+
     .topbar {
         justify-content: center;
         text-align: center;
+        font-size: 10px;
     }
 
-    .topbar span {
+    .topbar div:nth-child(2) {
         display: none;
     }
 
     .header {
+        min-height: auto;
         flex-wrap: wrap;
         padding: 13px 5%;
+        gap: 12px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .logo-icon {
+        width: 37px;
+        height: 37px;
     }
 
     .nav {
         order: 3;
         width: 100%;
         overflow-x: auto;
-        padding: 8px 0;
+        padding: 10px 0;
         white-space: nowrap;
+        scrollbar-width: none;
+    }
+
+    .nav::-webkit-scrollbar {
+        display: none;
     }
 
     .nav a {
@@ -566,13 +651,19 @@ a {
 
     .hero {
         grid-template-columns: 1fr;
-        padding: 65px 7%;
+        padding: 55px 6%;
         text-align: center;
-        gap: 20px;
+        gap: 30px;
+    }
+
+    .hero h1 {
+        font-size: clamp(36px,9vw,49px);
+        letter-spacing: -1px;
     }
 
     .hero-content > p {
         margin: auto;
+        font-size: 13px;
     }
 
     .hero-buttons,
@@ -580,15 +671,22 @@ a {
         justify-content: center;
     }
 
-    .hero-art {
-        min-height: 340px;
+    .hero-image {
+        max-width: 100%;
     }
 
     .section {
-        padding: 65px 6%;
+        padding: 60px 6%;
     }
 
-    .category-grid,
+    .category-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .category-image {
+        height: 200px;
+    }
+
     .advantage-grid {
         grid-template-columns: 1fr;
     }
@@ -599,25 +697,54 @@ a {
 
     .contact-banner {
         margin: 20px 5% 60px;
+        padding: 45px 15px;
     }
+
+    .contact-banner h2 {
+        font-size: 25px;
+    }
+
 }
 
+
+/* موبایل کوچک */
+
 @media(max-width:450px) {
+
     .product-grid {
         grid-template-columns: 1fr;
     }
 
     .hero h1 {
-        font-size: 39px;
+        font-size: 36px;
     }
 
-    .card-front,
-    .card-back {
-        width: 240px;
-        height: 310px;
+    .hero-features {
+        gap: 12px;
+        font-size: 10px;
+    }
+
+    .category-image {
+        height: 175px;
     }
 
     .footer-links {
         gap: 15px;
     }
+
+}
+
+
+/* کاهش حرکت برای دستگاه های حساس */
+
+@media(prefers-reduced-motion:reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+
 }
