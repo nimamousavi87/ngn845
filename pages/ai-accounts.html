@@ -1,1 +1,484 @@
+```html
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090817">
+    <title>اکانت‌های هوش مصنوعی | NGN845</title>
+    <meta name="description" content="استعلام قیمت و سفارش انواع اکانت هوش مصنوعی در فروشگاه NGN845">
 
+    <link rel="stylesheet" href="../assets/css/style.css">
+
+    <style>
+        .ai-page {
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+
+        .ai-page-hero {
+            position: relative;
+            overflow: hidden;
+            padding: 85px 20px 65px;
+            text-align: center;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(116, 67, 255, .22), transparent 35%),
+                radial-gradient(circle at 80% 80%, rgba(0, 174, 255, .14), transparent 35%),
+                #0c0a1c;
+            border-bottom: 1px solid rgba(255,255,255,.07);
+        }
+
+        .ai-page-hero .eyebrow {
+            display: inline-block;
+            color: #bda8ff;
+            background: rgba(130, 85, 255, .13);
+            border: 1px solid rgba(160, 120, 255, .25);
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .ai-page-hero h1 {
+            color: #fff;
+            font-size: clamp(30px, 5vw, 48px);
+            margin: 0 0 18px;
+        }
+
+        .ai-page-hero h1 span {
+            color: #a98aff;
+        }
+
+        .ai-page-hero p {
+            color: #b9b5cb;
+            max-width: 650px;
+            line-height: 2.2;
+            margin: 0 auto;
+            font-size: 15px;
+        }
+
+        .ai-page-content {
+            width: min(1200px, 92%);
+            margin: 55px auto 0;
+        }
+
+        .ai-section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+
+        .ai-section-heading h2 {
+            color: #fff;
+            font-size: 25px;
+            margin: 0;
+        }
+
+        .ai-section-heading p {
+            color: #a8a3b8;
+            font-size: 13px;
+            margin: 8px 0 0;
+        }
+
+        .ai-count {
+            color: #c5b3ff;
+            background: rgba(132, 87, 255, .13);
+            border: 1px solid rgba(132, 87, 255, .25);
+            border-radius: 25px;
+            padding: 9px 16px;
+            font-size: 13px;
+        }
+
+        .ai-products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .ai-product-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            padding: 25px;
+            border-radius: 20px;
+            background: linear-gradient(145deg, #17142b, #100e20);
+            border: 1px solid rgba(255,255,255,.08);
+            transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+        }
+
+        .ai-product-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(157, 117, 255, .55);
+            box-shadow: 0 15px 40px rgba(0,0,0,.25);
+        }
+
+        .ai-product-top {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .ai-product-icon {
+            width: 58px;
+            height: 58px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            border-radius: 17px;
+            color: #d3c4ff;
+            font-size: 25px;
+            font-weight: 800;
+            background: linear-gradient(135deg, rgba(139,92,246,.25), rgba(0,174,255,.12));
+            border: 1px solid rgba(166,135,255,.2);
+        }
+
+        .ai-product-card h3 {
+            color: #fff;
+            font-size: 19px;
+            margin: 0 0 5px;
+        }
+
+        .ai-product-category {
+            color: #a995e8;
+            font-size: 12px;
+        }
+
+        .ai-product-card > p {
+            color: #aaa5bd;
+            font-size: 13px;
+            line-height: 2;
+            margin: 0 0 22px;
+            flex-grow: 1;
+        }
+
+        .ai-product-button {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            min-height: 46px;
+            padding: 10px 15px;
+            border-radius: 12px;
+            background: linear-gradient(110deg, #7548e8, #4931ad);
+            color: #fff !important;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            transition: filter .2s ease, transform .2s ease;
+        }
+
+        .ai-product-button:hover {
+            filter: brightness(1.15);
+            transform: translateY(-2px);
+        }
+
+        .ai-contact-note {
+            margin-top: 45px;
+            padding: 28px;
+            border: 1px solid rgba(147, 112, 255, .2);
+            border-radius: 18px;
+            background: rgba(119, 78, 220, .08);
+            text-align: center;
+        }
+
+        .ai-contact-note h3 {
+            color: #fff;
+            margin: 0 0 10px;
+            font-size: 19px;
+        }
+
+        .ai-contact-note p {
+            color: #b5afc7;
+            font-size: 13px;
+            line-height: 2;
+            margin: 0;
+        }
+
+        @media (max-width: 900px) {
+            .ai-products-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 560px) {
+            .ai-page-hero {
+                padding: 65px 18px 48px;
+            }
+
+            .ai-products-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .ai-product-card {
+                padding: 21px;
+            }
+
+            .ai-section-heading h2 {
+                font-size: 21px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="ai-page">
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container header-inner">
+            <a href="../index.html" class="logo">NGN<span>845</span></a>
+
+            <nav class="nav">
+                <a href="../index.html">خانه</a>
+                <a href="ai-accounts.html" class="active">هوش مصنوعی</a>
+                <a href="telegram.html">خدمات تلگرام</a>
+                <a href="vpn.html">VPN</a>
+                <a href="contact.html">ارتباط با ما</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="ai-page-hero">
+        <span class="eyebrow">دنیای هوش مصنوعی در NGN845</span>
+
+        <h1>
+            ابزارهای هوشمند،
+            <span>فرصت‌های بی‌نهایت</span>
+        </h1>
+
+        <p>
+            به دنیای ابزارهای حرفه‌ای هوش مصنوعی خوش آمدید.
+            سرویس موردنظرتان را انتخاب کنید و برای دریافت اطلاعات،
+            استعلام قیمت و ثبت سفارش با پشتیبانی ما در ارتباط باشید.
+        </p>
+    </section>
+
+    <!-- PRODUCTS -->
+    <main class="ai-page-content">
+
+        <div class="ai-section-heading">
+            <div>
+                <h2>اکانت‌ها و سرویس‌های هوش مصنوعی</h2>
+                <p>سرویس موردنظرت رو انتخاب کن و برای سفارش پیام بده.</p>
+            </div>
+
+            <span class="ai-count">۱۵ سرویس هوش مصنوعی</span>
+        </div>
+
+        <div class="ai-products-grid">
+
+            <article class="ai-product-card">
+                <div class="ai-product-top">
+                    <div class="ai-product-icon">G</div>
+                    <div>
+                        <h3>ChatGPT</h3>
+                        <span class="ai-product-category">دستیار هوشمند</span>
+                    </div>
+                </div>
+                <p>ابزاری قدرتمند برای گفتگو، تولید محتوا، برنامه‌نویسی و انجام کارهای روزمره.</p>
+                <a class="ai-product-button" data-telegram-message="سلام، برای خرید ChatGPT از فروشگاه NGN845 استعلام قیمت می‌خواستم." href="#">استعلام قیمت و سفارش</a>
+            </article>
+
+            <article class="ai-product-card">
+                <div class="ai-product-top">
+                    <div class="ai-product-icon">G</div>
+                    <div>
+                        <h3>Gemini</h3>
+                        <span class="ai-product-category">هوش مصنوعی گوگل</span>
+                    </div>
+                </div>
+                <p>دستیار هوشمند گوگل برای تحلیل، تحقیق، نوشتن و کمک در انجام فعالیت‌های مختلف.</p>
+                <a class="ai-product-button" data-telegram-message="سلام، برای خرید Gemini از فروشگاه NGN845 استعلام قیمت می‌خواستم." href="#">استعلام قیمت و سفارش</a>
+            </article>
+
+            <article class="ai-product-card">
+                <div class="ai-product-top">
+                    <div class="ai-product-icon">X</div>
+                    <div>
+                        <h3>Grok</h3>
+                        <span class="ai-product-category">دستیار هوشمند</span>
+                    </div>
+                </div>
+                <p>ابزار هوش مصنوعی برای گفتگو، تحلیل اطلاعات و پاسخ‌گویی به پرسش‌های مختلف.</p>
+                <a class="ai-product-button" data-telegram-message="سلام، برای خرید Grok از فروشگاه NGN845 استعلام قیمت می‌خواستم." href="#">استعلام قیمت و سفارش</a>
+            </article>
+
+            <article class="ai-product-card">
+                <div class="ai-product-top">
+                    <div class="ai-product-icon">K</div>
+                    <div>
+                        <h3>Kling AI</h3>
+                        <span class="ai-product-category">تولید ویدئو با هوش مصنوعی</span>
+                    </div>
+                </div>
+                <p>ابزاری برای ساخت ویدئوهای خلاقانه از متن و تصویر با کمک هوش مصنوعی.</p>
+                <a class="ai-product-button" data-telegram-message="سلام، برای خرید Kling AI از فروشگاه NGN845 استعلام قیمت می‌خواستم." href="#">استعلام قیمت و سفارش</a>
+            </article>
+
+            <article class="ai-product-card">
+                <div class="ai-product-top">
+                    <div class="ai-product-icon">C</div>
+                    <div>
+                        <h3>Claude AI</h3>
+                        <span class="ai-product-category">دستیار هوشمند</span>
+                    </div>
+                </div>
+                <p>دستیار هوشمند برای نگارش، تحلیل، برنامه‌نویسی و بررسی متن‌های طولانی.</p>
+                <a class="ai-product-button" data-telegram-message="سلام، برای خرید Claude AI از فروشگاه NGN845 استعلام قیمت می‌خواستم." href="#">استعلام قیمت و سفارش</a>
+            </article>
+
+            <article class="ai-product-card">
+                <div class="ai-product-top">
+                    <div class="ai-product-icon">&lt;/&gt;</div>
+                    <div>
+                        <h3>Cursor</h3>
+                        <span class="ai-product-category">برنامه‌نویسی هوشمند</span>
+                    </div>
+                </div>
+                <p>محیط برنامه‌نویسی مجهز به هوش مصنوعی برای کمک به توسعه و ویرایش کد.</p>
+                <a class="ai-product-button" data-telegram-message="سلام، برای خرید Cursor از فروشگاه NGN845 استعلام قیمت می‌خواستم." href="#">استعلام قیمت و سفارش</a>
+            </article>
+
+            <article class="ai-product-card">
+                <div class="ai-product-top">
+                    <div class="ai-product-icon">S</div>
+                    <div>
+                        <h3>Suno</h3>
+                        <span class="ai-product-category">تولید موسیقی</span>
+                    </div>
+                </div>
+                <p>ابزاری خلاقانه برای ساخت موسیقی و آهنگ با استفاده از توضیحات متنی.</p>
+                <a class="ai-product-button" data-telegram-message="سلام، برای خرید Suno از فروشگاه NGN845 استعلام قیمت می‌خواستم." href="#">استعلام قیمت و سفارش</a>
+            </article>
+
+            <article class="ai-product-card">
+                <div class="ai-product-top">
+                    <div class="ai-product-icon">P</div>
+                    <div>
+                        <h3>Perplexity</h3>
+                        <span class="ai-product-category">جستجو و تحقیق</span>
+                    </div>
+                </div>
+                <p>ابزاری برای جستجو، تحقیق و دریافت پاسخ‌های همراه با منابع اطلاعاتی.</p>
+                <a class="ai-product-button" data-telegram-message="سلام، برای خرید Perplexity از فروشگاه NGN845 استعلام قیمت می‌خواستم." href="#">استعلام قیمت و سفارش</a>
+            </article>
+
+            <article class="ai-product-card">
+                <div class="ai-product-top">
+                    <div class="ai-product-icon">H</div>
+                    <div>
+                        <h3>Higgsfield</h3>
+                        <span class="ai-product-category">تولید محتوای تصویری</span>
+                    </div>
+                </div>
+                <p>ابزاری برای خلق تصاویر و ویدئوهای خلاقانه با قابلیت‌های هوش مصنوعی.</p>
+                <a class="ai-product-button" data-telegram-message="سلام، برای خرید Higgsfield از فروشگاه NGN845 استعلام قیمت می‌خواستم." href="#">استعلام قیمت و سفارش</a>
+            </article>
+
+            <article class="ai-product-card">
+                <div class="ai-product-top">
+                    <div class="ai-product-icon">11</div>
+                    <div>
+                        <h3>ElevenLabs</h3>
+                        <span class="ai-product-category">تولید صدا</span>
+                    </div>
+                </div>
+                <p>ابزاری برای تبدیل متن به گفتار و تولید صدا با فناوری هوش مصنوعی.</p>
+                <a class="ai-product-button" data-telegram-message="سلام، برای خرید ElevenLabs از فروشگاه NGN845 استعلام قیمت می‌خواستم." href="#">استعلام قیمت و سفارش</a>
+            </article>
+
+            <article class="ai-product-card">
+                <div class="ai-product-top">
+                    <div class="ai-product-icon">K</div>
+                    <div>
+                        <h3>Krea AI</h3>
+                        <span class="ai-product-category">طراحی و تولید تصویر</span>
+                    </div>
+                </div>
+                <p>ابزاری برای خلق و بهبود تصاویر و طراحی‌های گرافیکی با هوش مصنوعی.</p>
+                <a class="ai-product-button" data-telegram-message="سلام، برای خرید Krea AI از فروشگاه NGN845 استعلام قیمت می‌خواستم." href="#">استعلام قیمت و سفارش</a>
+            </article>
+
+            <article class="ai-product-card">
+                <div class="ai-product-top">
+                    <div class="ai-product-icon">R</div>
+                    <div>
+                        <h3>Runway</h3>
+                        <span class="ai-product-category">تولید و ویرایش ویدئو</span>
+                    </div>
+                </div>
+                <p>مجموعه‌ای از ابزارهای هوشمند برای ساخت و ویرایش ویدئو و محتوای بصری.</p>
+                <a class="ai-product-button" data-telegram-message="سلام، برای خرید Runway از فروشگاه NGN845 استعلام قیمت می‌خواستم." href="#">استعلام قیمت و سفارش</a>
+            </article>
+
+            <article class="ai-product-card">
+                <div class="ai-product-top">
+                    <div class="ai-product-icon">M</div>
+                    <div>
+                        <h3>Midjourney</h3>
+                        <span class="ai-product-category">تولید تصویر</span>
+                    </div>
+                </div>
+                <p>ابزاری محبوب برای خلق تصاویر هنری و خلاقانه از طریق توضیحات متنی.</p>
+                <a class="ai-product-button" data-telegram-message="سلام، برای خرید Midjourney از فروشگاه NGN845 استعلام قیمت می‌خواستم." href="#">استعلام قیمت و سفارش</a>
+            </article>
+
+            <article class="ai-product-card">
+                <div class="ai-product-top">
+                    <div class="ai-product-icon">S</div>
+                    <div>
+                        <h3>Seedance</h3>
+                        <span class="ai-product-category">تولید ویدئو با هوش مصنوعی</span>
+                    </div>
+                </div>
+                <p>ابزاری برای تولید ویدئوهای خلاقانه و تبدیل ایده‌ها به محتوای متحرک.</p>
+                <a class="ai-product-button" data-telegram-message="سلام، برای خرید Seedance از فروشگاه NGN845 استعلام قیمت می‌خواستم." href="#">استعلام قیمت و سفارش</a>
+            </article>
+
+            <article class="ai-product-card">
+                <div class="ai-product-top">
+                    <div class="ai-product-icon">C</div>
+                    <div>
+                        <h3>Captions</h3>
+                        <span class="ai-product-category">تولید و ویرایش محتوا</span>
+                    </div>
+                </div>
+                <p>ابزاری هوشمند برای ویرایش ویدئو، ساخت زیرنویس و تولید محتوای ویدیویی.</p>
+                <a class="ai-product-button" data-telegram-message="سلام، برای خرید Captions از فروشگاه NGN845 استعلام قیمت می‌خواستم." href="#">استعلام قیمت و سفارش</a>
+            </article>
+
+        </div>
+
+        <section class="ai-contact-note">
+            <h3>برای انتخاب سرویس مناسب راهنمایی می‌خوای؟</h3>
+            <p>
+                برای دریافت اطلاعات، بررسی شرایط و استعلام قیمت،
+                از طریق دکمه سفارش هر سرویس با پشتیبانی NGN845 در ارتباط باش.
+            </p>
+        </section>
+
+    </main>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <p>© تمامی حقوق برای فروشگاه NGN845 محفوظ است.</p>
+        <p>خدمات دیجیتال، ساده و سریع.</p>
+    </div>
+</footer>
+
+<script src="../assets/js/script.js"></script>
+
+</body>
+</html>
+```
