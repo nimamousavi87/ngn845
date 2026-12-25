@@ -6,51 +6,36 @@
 <title>موسیو | فروشگاه محصولات مجازی</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='18' fill='%23000a80'/><text x='32' y='43' font-size='34' fill='white' text-anchor='middle'>م</text></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#f7f7f8;--card:#fff;--ink:#14235a;--brand:#000a80}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Vazirmatn,Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
-a{color:inherit;text-decoration:none}
-button,input{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
-.wrap{max-width:1200px;margin:auto;padding:0 16px}
-.card{background:var(--card);border-radius:18px;box-shadow:0 6px 24px #0000000f}
-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px;margin:14px 0}
-.logo{font-size:30px;font-weight:900;color:var(--brand)}
-.search{flex:1;max-width:380px;padding:10px 20px;border-radius:30px;background:var(--bg)}
-.pill{background:linear-gradient(#7289e6,#4a68e0);color:#fff;border-radius:30px;padding:8px 22px;font-weight:700}
-.cats{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 20px}
-.cats a{white-space:nowrap;padding:8px 22px;border-radius:30px;font-size:14px}
-.cats .on{color:var(--brand);font-weight:700}
-.hero{border-radius:14px;min-height:360px;padding:40px;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:18px;background:linear-gradient(100deg,#0a1410,#123a2e)}
-.hero h2{font-size:clamp(26px,4vw,42px)}
-.hero a{background:#ffffff33;padding:8px 22px;border-radius:30px}
-h1{text-align:center;font-size:22px;margin:24px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
-.item{padding:18px;text-align:center}
-.pic{width:90px;height:90px;margin:auto;border-radius:50%;background:var(--brand);color:#fff;font-size:36px;display:grid;place-items:center}
-.add{display:inline-block;background:var(--brand);color:#fff;border-radius:30px;padding:6px 18px}
-.page{padding:24px;text-align:center}
-footer{display:grid;gap:12px;text-align:center;padding:36px 0 90px}
-.enamad{border:2px dashed #aab;border-radius:12px;padding:18px;margin:auto}
-.fab{position:fixed;left:20px;bottom:24px;width:58px;height:58px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:26px}
-@media(max-width:768px){.search{order:3;flex-basis:100%;max-width:none}.grid{grid-template-columns:repeat(2,1fr)}}
-</style>
+<link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
 <div class="wrap">
-<header class="card"><a class="logo" href="/">موسیو</a><input class="search" id="q" placeholder="جستجو برای محصولات"><a class="pill" href="/cart/">سبد خرید (<span id="count">0</span>)</a></header>
-<nav class="cats" id="cats"></nav>
-<main id="main"></main>
-<footer>
-<div><a href="/about/">درباره ما</a> | <a href="/contact/">ارتباط با ما</a> | <a href="/rules/">قوانین</a></div>
-<div>تلگرام: <a href="https://t.me/nima_00q1">@nima_00q1</a></div>
-<div>اینستاگرام: <a href="https://instagram.com/nima.001n">nima.001n</a></div>
-<div>تماس: <a href="tel:09302648679">09302648679</a></div>
-<div class="enamad">جایگاه نماد اعتماد الکترونیکی</div>
-<div>© موسیو</div>
-</footer>
+ <header class="card">
+  <button class="m" id="dots">⋯</button>
+  <a class="logo" href="/">موسیو</a>
+  <input class="search" id="q" placeholder="جستجو برای محصولات">
+  <a class="pill" href="/cart/">سبد خرید (<span class="count">0</span>)</a>
+  <button class="moon" id="moon">☾</button>
+ </header>
+ <nav class="cats" id="cats"></nav>
+ <main id="main"></main>
+ <footer>
+  <div><a href="/about/">درباره ما</a> | <a href="/contact/">ارتباط با ما</a> | <a href="/rules/">قوانین</a></div>
+  <div>تلگرام: <a href="https://t.me/nima_00q1">@nima_00q1</a></div>
+  <div>اینستاگرام: <a href="https://instagram.com/nima.001n">nima.001n</a></div>
+  <div>تماس: <a href="tel:09302648679">09302648679</a></div>
+  <div class="enamad">جایگاه نماد اعتماد الکترونیکی</div>
+  <div>© موسیو</div>
+ </footer>
 </div>
 <a class="fab" href="https://t.me/nima_00q1">💬</a>
+<nav class="bottom card">
+ <a href="/"><b>⌂</b>خانه</a>
+ <button id="find"><b>⌕</b>جستجو</button>
+ <button id="catBtn"><b>▦</b>دسته‌بندی</button>
+ <a href="/cart/"><b>🛒</b>سبد (<span class="count">0</span>)</a>
+ <a href="/contact/"><b>☺</b>تماس</a>
+</nav>
 <script>
 // محصولات: price:0 یعنی «استعلام قیمت»
 const P=[
@@ -72,8 +57,11 @@ const money=n=>n?n.toLocaleString("fa-IR")+" تومان":"استعلام قیم�
 const order=t=>"https://t.me/nima_00q1?text="+encodeURIComponent(t);
 const grid=l=>`<div class="grid">${l.map(p=>`<div class="item card"><a href="/product/${p.id}/"><div class="pic">${p.name.split(" ").pop()[0]}</div><h3>${p.name}</h3></a><p>${money(p.price)}</p><button class="add" data-add="${p.id}">افزودن به سبد</button></div>`).join("")||"<p>محصولی پیدا نشد.</p>"}</div>`;
 const box=(t,h)=>`<h1>${t}</h1><div class="page card">${h}</div>`;
+const slide=(img,color,title,id)=>`<a class="slide card" href="/product/${id}/"><div class="art" style="background:url('/assets/${img}') center/cover,${color}">${title}</div><div class="cap"><span>خرید ${title}</span><span>←</span></div></a>`;
 function view(){
- if(path==="/")return `<div class="hero"><h2>اشتراک هوش مصنوعی</h2><a href="/product-category/ai/">مشاهده و خرید</a></div><h1>موسیو، فروشگاه محصولات مجازی</h1>`+grid(P);
+ if(path==="/")return `<div class="slider">${slide("slide1.jpg","#0f7a6c","اشتراک ChatGPT","chatgpt")}${slide("slide2.jpg","#1c2f9a","پرمیوم تلگرام","telegram-premium")}</div>
+<div class="trust"><div class="card">پشتیبانی آنلاین<small>پاسخگویی در تلگرام</small></div><div class="card">سفارش آسان<small>بدون ثبت‌نام</small></div><div class="card">تحویل مجازی<small>در همان گفتگو</small></div></div>
+<h1>موسیو، فروشگاه محصولات مجازی</h1>${grid(P)}`;
  if(C[cat])return `<h1>${C[cat]}</h1>`+grid(P.filter(p=>p.cat===cat));
  if(one)return `<h1>${one.name}</h1>`+grid([one])+`<p class="page"><a class="add" href="${order("سلام، سفارش: "+one.name)}">سفارش در تلگرام</a></p>`;
  if(path==="/cart/"){const l=cart.map(i=>P.find(p=>p.id===i));return box("سبد خرید",l.length?l.map((p,n)=>`<p>${p.name} <button data-del="${n}">حذف</button></p>`).join("")+`<a class="add" href="${order("سلام، سفارش من:\n"+l.map(p=>p.name).join("\n"))}">ارسال سفارش در تلگرام</a>`:"سبد خرید خالی است.")}
@@ -81,15 +69,23 @@ function view(){
  return box("صفحه پیدا نشد",`<a href="/">بازگشت به صفحه اصلی</a>`);
 }
 function render(){
- $("main").innerHTML=view();$("count").textContent=cart.length;
+ $("main").innerHTML=view();
+ document.querySelectorAll(".count").forEach(e=>e.textContent=cart.length);
  $("cats").innerHTML=[["/","صفحه اصلی"],...Object.entries(C).map(([k,n])=>["/product-category/"+k+"/",n])].map(([u,n])=>`<a class="card${u===path?" on":""}" href="${u}">${n}</a>`).join("");
  const title=C[cat]||one?.name||T[path];if(title)document.title=title+" - فروشگاه موسیو";
 }
+const root=document.documentElement;
+try{root.classList.toggle("dark",localStorage.dark==="1")}catch{}
 document.addEventListener("click",e=>{
- const d=e.target.dataset;
- if(d.add)cart.push(d.add);else if(d.del)cart.splice(+d.del,1);else return;
- try{localStorage.cart=JSON.stringify(cart)}catch{}
- render();
+ const b=e.target.closest("button");if(!b)return;
+ if(b.id==="moon"){const on=root.classList.toggle("dark");try{localStorage.dark=on?"1":"0"}catch{}}
+ if(b.id==="dots"||b.id==="catBtn"){$("cats").classList.toggle("open");scrollTo(0,0)}
+ if(b.id==="find"){document.querySelector("header").classList.add("find");scrollTo(0,0);$("q").focus()}
+ if(b.dataset.add||b.dataset.del){
+  if(b.dataset.add)cart.push(b.dataset.add);else cart.splice(+b.dataset.del,1);
+  try{localStorage.cart=JSON.stringify(cart)}catch{}
+  render();
+ }
 });
 $("q").oninput=e=>{const v=e.target.value.trim().toLowerCase();$("main").innerHTML=v?grid(P.filter(p=>p.name.toLowerCase().includes(v))):view()};
 render();
