@@ -8,7 +8,7 @@ const PRODUCTS=[
  {id:"telegram-premium-1year",name:"پرمیوم یکساله تلگرام (با آیدی)",cat:TG},
 
  // هوش مصنوعی
- {id:"chatgpt",name:"اکانت ChatGPT Plus",cat:"ai"},
+{id:"chatgpt",name:"اکانت ChatGPT Plus",cat:"ai",img:"/assets/images/Futuristic%20ChatGPT%20Plus%20Robot%20Advertisement.png"},
  {id:"chatgpt-ready-1month",name:"اکانت پیش‌ساخته ChatGPT Plus اختصاصی",cat:"ai"},
  {id:"chat-gpt-edu",name:"اکانت دانشجویی ChatGPT Plus اختصاصی",cat:"ai"},
  {id:"chat-gpt-shared",name:"اکانت ChatGPT Plus اشتراکی",cat:"ai"},
