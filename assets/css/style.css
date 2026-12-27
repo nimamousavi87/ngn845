@@ -9,13 +9,14 @@ button{cursor:pointer}
 .card{background:var(--card);border-radius:20px;box-shadow:0 6px 24px #14235a14}
 header{display:flex;flex-wrap:wrap;align-items:center;gap:20px;padding:12px 20px;margin:16px 0}
 .logo{display:flex;align-items:center;gap:8px;font-size:24px;color:var(--brand)}
-.logo svg{width:64px;height:64px}
+.lg{object-fit:contain}
+.logo .lg{width:64px;height:64px}
+.hello .lg{width:170px;height:170px}
 .menu{display:flex;gap:22px}
 .on{color:var(--brand);font-weight:900}
 .search{flex:1;max-width:340px;margin-right:auto;padding:10px 20px;border-radius:30px;background:var(--bg)}
 #moon{font-size:24px}
 .hello{text-align:center;padding:28px 0}
-.hello svg{width:170px;height:170px}
 .hello p{margin-bottom:16px}
 .btn{display:inline-block;background:var(--brand);color:#fff;border-radius:30px;padding:8px 32px;font-weight:700}
 .slider{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
@@ -33,15 +34,17 @@ h1{text-align:center;font-size:24px;margin:16px 0}
 .cover{aspect-ratio:4/3;background:linear-gradient(135deg,#7289e6,#17246f);color:#fff;font-size:24px;display:grid;place-items:center;overflow:hidden}
 .cover img{width:100%;height:100%;object-fit:cover}
 .info{flex:1;display:flex;flex-direction:column;gap:8px;padding:18px;text-align:center}
-.info ul{list-style:none;font-size:13px;color:var(--soft)}
 .info strong{margin-top:auto;color:var(--brand);font-size:18px}
 .page{text-align:center;padding:28px}
 .socials{display:flex;gap:10px;justify-content:center;margin:12px 0}
 .socials a{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff;font-size:23px}
 footer{text-align:center;padding:36px 0}
-.fab{position:fixed;left:20px;bottom:24px;width:60px;height:60px;z-index:4}
+.fab{position:fixed;left:20px;bottom:24px;z-index:4;height:60px;padding:0 24px;gap:10px;display:flex;align-items:center;justify-content:center;border-radius:40px;color:#fff;font-weight:700;line-height:1;background:linear-gradient(135deg,#6f8cff,#000a80);border:3px solid #fff;box-shadow:0 10px 28px #000a8066;animation:wave 2.4s infinite}
+.fab svg{width:28px;height:28px}
+.dot{position:absolute;top:0;right:4px;width:14px;height:14px;border-radius:50%;background:#2ecc71;border:2px solid #fff}
+@keyframes wave{0%{box-shadow:0 0 0 0 #4a68e088}70%,100%{box-shadow:0 0 0 14px #4a68e000}}
 dialog{margin:auto;border:0;padding:28px;width:min(90vw,380px);text-align:center;color:var(--ink)}
-dialog svg{width:130px;height:130px}
+dialog .lg{width:130px;height:130px}
 dialog p{margin:12px 0 18px}
 dialog::backdrop{background:#0d112699}
 .dark .btn{color:#0d1126}
@@ -53,6 +56,7 @@ dialog::backdrop{background:#0d112699}
  .shop{grid-template-columns:1fr}
  .bottom{display:flex;position:fixed;bottom:8px;left:8px;right:8px;padding:8px 4px;font-size:11px;z-index:5}
  .bottom a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px}
- .fab{bottom:96px}
+ .fab{bottom:96px;width:58px;height:58px;padding:0}
+ .fab span{display:none}
  body{padding-bottom:90px}
 }
