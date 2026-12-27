@@ -34,9 +34,29 @@ nav button.on{background:#000a80;color:#fff}
  <nav id="tabs"></nav>
  <div class="grid" id="grid"></div>
 </div>
-<script src="/assets/js/products.js"></script>
 <script>
 const TELEGRAM="nima_001";
+// price: عدد به تومان؛ 0 یعنی «استعلام قیمت» | img: عکس 800×600
+const SHOP=[
+ {id:"chatgpt",name:"ChatGPT Plus",items:[
+  {name:"اکانت ChatGPT Plus",price:0,img:"",desc:"دستیار هوش مصنوعی برای نوشتن، درس و کدنویسی."}
+ ]},
+ {id:"ai",name:"هوش مصنوعی",items:[
+  {name:"اکانت Gemini",price:0,img:"",desc:"هوش مصنوعی گوگل."},
+  {name:"اکانت Grok",price:0,img:"",desc:"دستیار هوش مصنوعی شرکت xAI."}
+ ]},
+ {id:"premium",name:"پرمیوم تلگرام",items:[
+  {name:"پرمیوم سه ماهه تلگرام",price:0,img:"",desc:"اشتراک سه ماهه."},
+  {name:"پرمیوم شش ماهه تلگرام",price:0,img:"",desc:"اشتراک شش ماهه."},
+  {name:"پرمیوم یکساله تلگرام",price:0,img:"",desc:"اشتراک یک ساله."}
+ ]},
+ {id:"gift",name:"گیفت تلگرام",items:[
+  {name:"گیفت تلگرام",price:0,img:"",desc:"ارسال گیفت برای دوستان."}
+ ]},
+ {id:"vpn",name:"VPN",items:[
+  {name:"VPN یک ماهه",price:0,img:"",desc:"کاربر نامحدود و مولتی لوکیشن."}
+ ]}
+];
 const tabs=document.getElementById("tabs"), grid=document.getElementById("grid");
 function show(){
  const cat=SHOP.find(c=>"#"+c.id===location.hash)||SHOP[0];
