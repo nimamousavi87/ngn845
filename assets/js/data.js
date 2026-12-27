@@ -3,7 +3,7 @@ const WELCOME="به موسیو خوش آمدید! در حال حاضر تمام�
 
 // بنرها: img عکس دسکتاپ 2400×900 ، imgMobile عکس موبایل 1080×1080
 const BANNERS=[
- {title:"زمستان با موسیو",text:"اکانت‌های هوش مصنوعی و خدمات تلگرام",link:"/shop/",color:"#14235a,#4a68e0",img:"",imgMobile:""},
+ {title:"زمستان با موسیو",text:"اکانت‌های هوش مصنوعی و خدمات تلگرام",link:"/shop/",color:"#14235a,#4a68e0",img:"Mousio-Winter-Desktop-2400x900.jpg ",imgMobile:"Mousio-Winter-Mobile-1080x1080.jpg"},
  {title:"پرمیوم تلگرام",text:"سه، شش و دوازده ماهه",link:"/product-category/social-media/telegram/",color:"#3b1470,#a33bd0",img:"",imgMobile:""},
  {title:"ChatGPT Plus",text:"سفارش مستقیم در تلگرام",link:"/shop/",color:"#062c26,#0f8a76",img:"",imgMobile:""}
 ];
