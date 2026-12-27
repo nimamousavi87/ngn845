@@ -1,16 +1,11 @@
 const SITE={telegram:"nima_001",instagram:"nima.001n",phone:"09302648679"};
-
 const WELCOME="به موسیو خوش آمدید! در حال حاضر تمامی سفارش‌ها از طریق تلگرام انجام می‌شود.";
 
-// ===== بنرها =====
-// title و text: نوشته روی بنر | link: با کلیک کجا برود
-// img: عکس دسکتاپ 2400×900 | imgMobile: عکس موبایل 1080×1080
-// نمونه: img:"/assets/images/b1.jpg", imgMobile:"/assets/images/b1-m.jpg"
-// برای بنر جدید، یک خط {...}, را کپی کن
+// بنرها: img عکس دسکتاپ 2400×900 ، imgMobile عکس موبایل 1080×1080
 const BANNERS=[
  {title:"زمستان با موسیو",text:"اکانت‌های هوش مصنوعی و خدمات تلگرام",link:"/shop/",color:"#14235a,#4a68e0",img:"",imgMobile:""},
  {title:"پرمیوم تلگرام",text:"سه، شش و دوازده ماهه",link:"/product-category/social-media/telegram/",color:"#3b1470,#a33bd0",img:"",imgMobile:""},
- {title:"ChatGPT Plus",text:"سفارش مستقیم در تلگرام",link:"/shop/",color:"#062c26,#0f8a76",img:"",imgMobile:""},
+ {title:"ChatGPT Plus",text:"سفارش مستقیم در تلگرام",link:"/shop/",color:"#062c26,#0f8a76",img:"",imgMobile:""}
 ];
 
 const CATS=[
@@ -21,13 +16,15 @@ const CATS=[
  {id:"vpn",name:"VPN",url:"/product-category/vpn/"}
 ];
 
+// price: عدد به تومان (0 = استعلام قیمت) ، img: عکس 800×600
+const F=["سفارش از طریق تلگرام","پشتیبانی در ساعات کاری"];
 const PRODUCTS=[
- {name:"اکانت ChatGPT Plus",cat:"chatgpt",price:0},
- {name:"اکانت Gemini",cat:"ai",price:0},
- {name:"اکانت Grok",cat:"ai",price:0},
- {name:"پرمیوم سه ماهه تلگرام",cat:"premium",price:0},
- {name:"پرمیوم شش ماهه تلگرام",cat:"premium",price:0},
- {name:"پرمیوم یکساله تلگرام",cat:"premium",price:0},
- {name:"گیفت تلگرام",cat:"gift",price:0},
- {name:"VPN یک ماهه، کاربر نامحدود، مولتی لوکیشن",cat:"vpn",price:0}
+ {name:"اکانت ChatGPT Plus",cat:"chatgpt",price:0,img:"",desc:"دستیار هوش مصنوعی برای نوشتن، درس و کدنویسی.",features:F},
+ {name:"اکانت Gemini",cat:"ai",price:0,img:"",desc:"هوش مصنوعی گوگل برای جستجو و تولید محتوا.",features:F},
+ {name:"اکانت Grok",cat:"ai",price:0,img:"",desc:"دستیار هوش مصنوعی شرکت xAI.",features:F},
+ {name:"پرمیوم سه ماهه تلگرام",cat:"premium",price:0,img:"",desc:"امکانات ویژه تلگرام برای سه ماه.",features:F},
+ {name:"پرمیوم شش ماهه تلگرام",cat:"premium",price:0,img:"",desc:"امکانات ویژه تلگرام برای شش ماه.",features:F},
+ {name:"پرمیوم یکساله تلگرام",cat:"premium",price:0,img:"",desc:"امکانات ویژه تلگرام برای یک سال.",features:F},
+ {name:"گیفت تلگرام",cat:"gift",price:0,img:"",desc:"ارسال گیفت تلگرام برای دوستان.",features:F},
+ {name:"VPN یک ماهه",cat:"vpn",price:0,img:"",desc:"کاربر نامحدود و مولتی لوکیشن.",features:F}
 ];
