@@ -9,22 +9,21 @@ const BANNERS=[
 ];
 
 const CATS=[
- {id:"chatgpt",name:"ChatGPT Plus",url:"/shop/#chatgpt"},
- {id:"ai",name:"هوش مصنوعی",url:"/shop/#ai"},
- {id:"premium",name:"پرمیوم تلگرام",url:"/shop/#premium"},
- {id:"gift",name:"گیفت تلگرام",url:"/shop/#gift"},
- {id:"vpn",name:"VPN",url:"/shop/#vpn"}
+ {id:"chatgpt",name:"ChatGPT Plus"},
+ {id:"ai",name:"هوش مصنوعی"},
+ {id:"premium",name:"پرمیوم تلگرام"},
+ {id:"gift",name:"گیفت تلگرام"},
+ {id:"vpn",name:"VPN"}
 ];
 
-// این لیست فقط برای جستجوی صفحه خانه است
-const F=["سفارش از طریق تلگرام","پشتیبانی در ساعات کاری"];
+// price: عدد به تومان (0 = استعلام قیمت) ، img: عکس 800×600
 const PRODUCTS=[
- {name:"اکانت ChatGPT Plus",cat:"chatgpt",price:0,features:F},
- {name:"اکانت Gemini",cat:"ai",price:0,features:F},
- {name:"اکانت Grok",cat:"ai",price:0,features:F},
- {name:"پرمیوم سه ماهه تلگرام",cat:"premium",price:0,features:F},
- {name:"پرمیوم شش ماهه تلگرام",cat:"premium",price:0,features:F},
- {name:"پرمیوم یکساله تلگرام",cat:"premium",price:0,features:F},
- {name:"گیفت تلگرام",cat:"gift",price:0,features:F},
- {name:"VPN یک ماهه",cat:"vpn",price:0,features:F}
+ {name:"اکانت ChatGPT Plus",cat:"chatgpt",price:0,img:"",desc:"دستیار هوش مصنوعی برای نوشتن، درس و کدنویسی."},
+ {name:"اکانت Gemini",cat:"ai",price:0,img:"",desc:"هوش مصنوعی گوگل."},
+ {name:"اکانت Grok",cat:"ai",price:0,img:"",desc:"دستیار هوش مصنوعی شرکت xAI."},
+ {name:"پرمیوم سه ماهه تلگرام",cat:"premium",price:0,img:"",desc:"امکانات ویژه تلگرام برای سه ماه."},
+ {name:"پرمیوم شش ماهه تلگرام",cat:"premium",price:0,img:"",desc:"امکانات ویژه تلگرام برای شش ماه."},
+ {name:"پرمیوم یکساله تلگرام",cat:"premium",price:0,img:"",desc:"امکانات ویژه تلگرام برای یک سال."},
+ {name:"گیفت تلگرام",cat:"gift",price:0,img:"",desc:"ارسال گیفت برای دوستان."},
+ {name:"VPN یک ماهه",cat:"vpn",price:0,img:"",desc:"کاربر نامحدود و مولتی لوکیشن."}
 ];
