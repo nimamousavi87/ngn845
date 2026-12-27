@@ -15,49 +15,44 @@ header{display:flex;flex-wrap:wrap;align-items:center;gap:20px;padding:12px 20px
 .search{flex:1;max-width:340px;margin-right:auto;padding:10px 20px;border-radius:30px;background:var(--bg)}
 #moon{font-size:24px}
 .hello{text-align:center;padding:28px 0}
-.hello svg{width:190px;height:190px}
+.hello svg{width:170px;height:170px}
 .hello p{margin-bottom:16px}
 .btn{display:inline-block;background:var(--brand);color:#fff;border-radius:30px;padding:8px 32px;font-weight:700}
-
-/* بنرها: دسکتاپ 8 به 3 */
 .slider{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .banner{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:8/3;border-radius:24px;padding:clamp(20px,3vw,40px);background:var(--d);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:8px;text-shadow:0 2px 8px #0008}
 .banner h2{font-size:clamp(24px,4vw,48px)}
 .banner span{background:#ffffff33;border-radius:30px;padding:6px 28px}
-
 .trust{display:flex;gap:14px;overflow-x:auto;padding:20px 0;scrollbar-width:none}
 .trust div{flex:1 0 220px;padding:18px}
 .trust small{display:block;color:var(--soft)}
 h1{text-align:center;font-size:24px;margin:16px 0}
 .cats{display:flex;gap:12px;overflow-x:auto;padding:6px 2px 22px;scrollbar-width:none}
 .cats a{white-space:nowrap;padding:8px 22px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
-.item{text-align:center;padding:24px 12px}
-.pic{width:120px;height:120px;margin:0 auto 14px;border-radius:50%;overflow:hidden;background:linear-gradient(#7289e6,#17246f);color:#fff;font-size:36px;display:grid;place-items:center}
-.pic img{width:100%;height:100%;object-fit:cover}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.product{overflow:hidden;display:flex;flex-direction:column}
+.cover{aspect-ratio:4/3;background:linear-gradient(135deg,#7289e6,#17246f);color:#fff;font-size:24px;display:grid;place-items:center;overflow:hidden}
+.cover img{width:100%;height:100%;object-fit:cover}
+.info{flex:1;display:flex;flex-direction:column;gap:8px;padding:18px;text-align:center}
+.info ul{list-style:none;font-size:13px;color:var(--soft)}
+.info strong{margin-top:auto;color:var(--brand);font-size:18px}
 .page{text-align:center;padding:28px}
 .socials{display:flex;gap:10px;justify-content:center;margin:12px 0}
 .socials a{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff;font-size:23px}
 footer{text-align:center;padding:36px 0}
-.fab{position:fixed;left:20px;bottom:24px;width:60px;height:60px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;line-height:0;z-index:4}
-.fab svg{width:30px;height:30px}
+.fab{position:fixed;left:20px;bottom:24px;width:60px;height:60px;z-index:4}
 dialog{margin:auto;border:0;padding:28px;width:min(90vw,380px);text-align:center;color:var(--ink)}
-dialog svg{width:140px;height:140px}
+dialog svg{width:130px;height:130px}
 dialog p{margin:12px 0 18px}
 dialog::backdrop{background:#0d112699}
-.dark .btn,.dark .fab{color:#0d1126}
+.dark .btn{color:#0d1126}
 .bottom{display:none}
-
 @media(max-width:768px){
  header .menu,header .search{display:none}
  header{justify-content:space-between}
- header.find .search{display:block;flex-basis:100%;max-width:none;order:3}
- /* بنرها در موبایل: مربع */
  .banner{flex-basis:90%;aspect-ratio:1;background:var(--m)}
- .grid{grid-template-columns:repeat(2,1fr);gap:10px}
- .pic{width:90px;height:90px;font-size:28px}
+ .shop{grid-template-columns:1fr}
  .bottom{display:flex;position:fixed;bottom:8px;left:8px;right:8px;padding:8px 4px;font-size:11px;z-index:5}
- .bottom a,.bottom button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px}
+ .bottom a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px}
  .fab{bottom:96px}
  body{padding-bottom:90px}
 }
